@@ -38,6 +38,6 @@ export const skills = [
   ['Серверная разработка','Backend development','Rust · Axum · Tokio · Scala · Akka / Pekko · Node.js · NestJS · C# · .NET · Java · Python'],
   ['Данные и интеграции','Data and integrations','PostgreSQL · MongoDB · Oracle · Redis · S3 / MinIO · Excel · 1C · REST · WebSocket'],
   ['Инфраструктура','Infrastructure','Linux · Windows Server · Docker · Kubernetes · Nginx · GitHub Actions · Active Directory · Keycloak · VPN · Nextcloud'],
-  ['Инженерия и 3D','Engineering and 3D','AutoCAD · GstarCAD · DXF · WPF · Bevy · 3D'],
+  ['Инженерия и 3D','Engineering and 3D','AutoCAD · GstarCAD · DXF · WPF · Bevy · ','Blender (базовый уровень)','Blender (basic proficiency)'],
   ['Управление разработкой','Engineering leadership','BPMN · Camunda · ','Анализ процессов, оценка задач, архитектура решений и наставничество','Process analysis, estimation, solution architecture and mentoring']
 ];

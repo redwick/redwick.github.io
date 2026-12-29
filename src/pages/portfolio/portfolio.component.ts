@@ -9,7 +9,6 @@ import { services, skills } from '../../app/services';
 @Injectable({ providedIn: 'root' })
 class ProjectSelection {
   filter: keyof typeof groups | '' = '';
-  expanded = false;
 }
 
 @Component({
@@ -30,7 +29,6 @@ export class PortfolioComponent {
   filters = Object.keys(groups) as (keyof typeof groups)[];
   selection = inject(ProjectSelection);
   get filter() { return this.selection.filter; }
-  get expanded() { return this.selection.expanded; }
   projects = projects;
   featured = projects.slice(0,4);
   services = services;
@@ -42,7 +40,7 @@ export class PortfolioComponent {
     return this.filter ? projects.filter(p => p.group === this.filter) : projects.slice(4);
   }
   get collections() {
-    const more = { key: 'more', items: this.expanded ? this.visible : this.visible.slice(0,4) };
+    const more = { key: 'more', items: this.visible };
     return this.filter ? [more] : [{ key: 'featured', items: this.featured }, more];
   }
   private demoVideo = viewChild<ElementRef<HTMLVideoElement>>('demoVideo');
@@ -52,12 +50,34 @@ export class PortfolioComponent {
     video.muted = true;
     video.play().catch(() => undefined);
   }
+  playing?: Project;
+  videoLabel(project: Project) {
+    return project.recording?.[this.l.lang] ??
+      (project.archive ? this.l.t('Архивная запись','Archive footage') : this.l.t('Демонстрация','Walkthrough'));
+  }
+  openFilm(project: Project, dialog: HTMLDialogElement, player: HTMLVideoElement) {
+    this.playing = project;
+    player.poster = 'media/' + project.slug + '-screen.webp';
+    player.src = 'media/' + project.slug + '.mp4';
+    player.muted = true;
+    if (!dialog.open) dialog.showModal();
+    player.play().catch(() => undefined);
+  }
+  stepFilm(delta: number, dialog: HTMLDialogElement, player: HTMLVideoElement) {
+    const index = projects.indexOf(this.playing!);
+    this.openFilm(projects[(index + delta + projects.length) % projects.length], dialog, player);
+  }
+  closeFilm(player: HTMLVideoElement) {
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
+    this.playing = undefined;
+  }
   get next() {
     return projects[(projects.indexOf(this.project!) + 1) % projects.length];
   }
   choose(value: keyof typeof groups | '') {
     this.selection.filter = value;
-    this.selection.expanded = !!value;
   }
   art(p: Project) { return 'media/' + (p.cover || p.slug+'-screen') + '.webp'; }
   num(n: number) { return String(n + 1).padStart(2, '0'); }

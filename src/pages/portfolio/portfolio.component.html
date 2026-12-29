@@ -49,11 +49,10 @@
         <a [routerLink]="[]" fragment="modules" queryParamsHandling="preserve">{{l.t('Возможности','Features')}} ({{p.modules.length}}) ↓</a>
         @if (p.video) {<a [routerLink]="[]" fragment="demo" queryParamsHandling="preserve" (click)="playDemo()">▶ {{l.t('Смотреть видео','Watch video')}}</a>}
       </div>
-      @if (p.cover || p.video) {
-        <div class="cover" [class.tall]="p.slug==='fest'">
-          <img [src]="art(p)" fetchpriority="high" alt="">
-        </div>
-      }
+      <section class="demo" id="demo">
+        <video #demoVideo controls playsinline muted preload="none" [attr.aria-label]="p.title[l.lang] + l.t(' / демонстрация',' demo')" [poster]="'media/'+p.slug+'-screen.webp'" [src]="'media/'+p.slug+'.mp4'"></video>
+        <div class="kicker"><b></b>{{videoLabel(p)}} / 0:{{p.duration}}</div>
+      </section>
       <div class="overview">
         <aside>
           <div class="kicker">{{l.t('Технологии','Technologies')}}</div>
@@ -83,12 +82,6 @@
           }
         </div>
       </section>
-      @if (p.video) {
-        <section class="demo" id="demo">
-          <div class="kicker"><b></b>{{p.diagram ? l.t('Анимированная схема','Animated diagram') : p.archive ? l.t('Архивная запись','Archive footage') : l.t('Интерфейс','Interface')}} / 00:10</div>
-          <video #demoVideo controls playsinline muted preload="none" [attr.aria-label]="p.title[l.lang] + l.t(' / демонстрация',' demo')" [poster]="'media/'+p.slug+'-screen.webp'" [src]="'media/'+p.slug+'.mp4'"></video>
-        </section>
-      }
       <a class="next" [routerLink]="['/projects', next.slug]" queryParamsHandling="preserve">
         <span class="kicker">{{l.t('Следующий проект','Next project')}}</span><h2>{{next.title[l.lang]}} <svg><use href="#arrow"/></svg></h2>
       </a>
@@ -134,7 +127,7 @@
     <div class="wrap">
       <div><strong>{{years}}<em>+</em></strong><span>{{l.t('лет в разработке','years in development')}}</span></div>
       <div><strong>{{projects.length}}</strong><span>{{l.t('проектов в портфолио','portfolio projects')}}</span></div>
-      <div><strong>{{l.t('1 млн','1M')}}<em>+</em></strong><span>{{l.t('позиций в прайсах KVAD78','items in KVAD78 price lists')}}</span></div>
+      <div><strong>4 600<em>+</em></strong><span>{{l.t('коммитов','commits')}}<br>{{l.t('в 27 репозиториях','in 27 repositories')}}</span></div>
     </div>
   </div>
   <div class="wrap">
@@ -156,20 +149,31 @@
                 <h3>{{p.title[l.lang]}} <svg><use href="#arrow"/></svg></h3>
                 <p>{{p.summary[l.lang]}}</p>
               </a>
-              @if(p.video) {
-                <a class="play" [routerLink]="['/projects',p.slug]" fragment="demo" queryParamsHandling="preserve" [attr.aria-label]="l.t('Смотреть видео','Watch video')+' / '+p.title[l.lang]">
-                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12l10-6Z" fill="currentColor"/></svg> 0:10
-                </a>
-              }
+              <button type="button" class="play" (click)="openFilm(p, cinema, screen)" aria-haspopup="dialog" [attr.aria-label]="l.t('Смотреть видео','Watch video')+' / '+p.title[l.lang]">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12l10-6Z" fill="currentColor"/></svg>
+                {{l.t('Видео','Video')}} <span>0:{{p.duration}}</span>
+              </button>
             </article>
           }
         </div>
       }
-      @if (!filter) {
-        <button class="more" (click)="selection.expanded=!expanded" [attr.aria-expanded]="expanded">
-          {{expanded ? l.t('Свернуть список','Show fewer') : l.t('Ещё '+(visible.length-4)+' проектов','View '+(visible.length-4)+' more projects')}} <span>{{expanded?'−':'+'}}</span>
-        </button>
-      }
+      <dialog class="cinema" #cinema aria-labelledby="film-title" (close)="closeFilm(screen)" (click)="($event.target===cinema) && cinema.close()">
+        <div class="film">
+          <div class="film-head">
+            <h3 id="film-title">{{playing?.title?.[l.lang]}}</h3>
+            <button type="button" autofocus [attr.aria-label]="l.t('Закрыть видео','Close video')" (click)="cinema.close()">×</button>
+          </div>
+          <video #screen playsinline controls muted preload="none" aria-labelledby="film-title"></video>
+          @if (playing; as film) {
+            <div class="film-nav">
+              <button type="button" [attr.aria-label]="l.t('Предыдущее видео','Previous video')" (click)="stepFilm(-1,cinema,screen)">←</button>
+              <span>{{videoLabel(film)}}</span>
+              <a [routerLink]="['/projects',film.slug]" queryParamsHandling="preserve" (click)="cinema.close()">{{l.t('О проекте','Project details')}} ↗</a>
+              <button type="button" [attr.aria-label]="l.t('Следующее видео','Next video')" (click)="stepFilm(1,cinema,screen)">→</button>
+            </div>
+          }
+        </div>
+      </dialog>
     </section>
     <section class="technology" id="technology">
       <div class="kicker"><b></b>{{l.t('Технологии в продуктах','Technology in practice')}}</div>
@@ -184,7 +188,7 @@
           <p>{{l.t('Подключаю модели через OpenAI API, OpenRouter и другие совместимые сервисы. В KVAD78 покупатель может сфотографировать упаковку или надиктовать запрос. Ассистент уточняет маркировку, а каталог возвращает цены и остатки.','I connect models through OpenAI API, OpenRouter and compatible services. KVAD78 customers can photograph a package or dictate a request. The assistant checks the part number, then the catalog returns prices and stock.')}}</p>
           <p>{{l.t('В Djarviss нейросеть собирает сводки по почте. В ЧАРОИТ инженеры задают вопросы по судовым правилам и получают ответ со ссылками на документы.','In Djarviss, models summarize email threads. In Charoit, engineers ask questions about ship regulations and receive answers linked to source documents.')}}</p>
           <div class="jumps">@for (id of ['kvad','djarviss','charoit'];track id;let i=$index) {
-            <a [routerLink]="['/projects',id]" fragment="modules" queryParamsHandling="preserve">{{['KVAD78','Djarviss','Charoit Tasks'][i]}} ↗</a>
+            <a [routerLink]="['/projects',id]" fragment="modules" queryParamsHandling="preserve">{{['KVAD78','Djarviss','Charoit Projects'][i]}} ↗</a>
           }</div>
         </article>
         <article>
@@ -219,11 +223,6 @@
         <article><div class="mono">{{l.t('С февраля 2018 по ноябрь 2024','February 2018 to November 2024')}}</div>
           <h3>{{l.t('Наутик Рус','Nautic Rus')}}</h3><strong>Lead / Senior Full-stack Developer</strong>
           <p>{{l.t('Координировал разработку, создавал плагины AutoCAD и систему визуализации производственных данных. Развернул корпоративную почту, чаты, GitLab и единую авторизацию.','I coordinated development, built AutoCAD plugins and production data visualizations, and deployed company email, chat, GitLab and single sign-on.')}}</p>
-        </article>
-        <article>
-          <div class="mono">{{l.t('Санкт-Петербург','Saint Petersburg')}}</div>
-          <h3>{{l.t('ООО «Форсс Марин»','Forss Marine')}}</h3><strong>Full-stack Developer</strong>
-          <h3>3DEG</h3><strong>Full-stack Developer</strong>
         </article>
         <article>
           <div class="mono">GitHub</div>

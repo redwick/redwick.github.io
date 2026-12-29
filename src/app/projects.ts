@@ -17,9 +17,10 @@ export interface Project {
   access: Copy;
   stack: string[];
   url?: string;
-  video?: boolean;
+  video: true;
+  duration: number;
+  recording?: Copy;
   archive?: boolean;
-  diagram?: boolean;
   cover?: string;
   flow?: [string, string, string, string][];
   modules: [string, string, string, string][];
@@ -33,7 +34,7 @@ export const projects: Project[] = [
     stack: ["Angular","SSR","Rust","Axum","MongoDB","Ionic","1С","AI Vision","Schema.org","IndexNow"],
     summary: {ru: "Подбор автозапчастей, шин, дисков и аккумуляторов", en: "Parts, tires, wheels and battery search"},
     task: {ru: "Запрос на запчасть может прийти как артикул, фотография маркировки или список из нескольких десятков позиций. Покупатель хочет быстро проверить совместимость, наличие на конкретном складе и срок поставки. Менеджеру нужно обработать тот же запрос и передать его в учётную систему.", en: "A request can start with one part number, a photo of a label or a long list of items. Buyers need to check fit, stock and delivery dates. Sales staff need to turn the same request into an order in the accounting system."},
-    solution: {ru: "Разработал поиск по прайсам более чем на миллион позиций, мультипоиск и подбор по фото. Добавил каталоги шин, дисков и аккумуляторов, обмен с 1С и отдельное SSR-приложение для поисковых систем.", en: "I built search across over a million supplier entries, batch lookup and photo-assisted selection. I added tire, wheel and battery catalogs, integration with 1C and a separate server-rendered storefront for search engines."},
+    solution: {ru: "Разработал поиск по прайсам поставщиков, мультипоиск и подбор по фото. Добавил каталоги шин, дисков и аккумуляторов, обмен с 1С и отдельное SSR-приложение для поисковых систем.", en: "I built supplier catalog search, batch lookup and photo-assisted parts selection. I added tire, wheel and battery catalogs, integration with 1C and a server-rendered storefront for search engines."},
     access: {ru: "Публичный веб-каталог, личный кабинет покупателя и приложение для Android. Менеджеры работают с заказами и поставщиками в отдельном разделе.", en: "Customers use a public web catalog, a personal account and an Android app. Managers have a separate workspace for orders and suppliers."},
     url: "https://kvad78.ru/",
     cover: "kvad",
@@ -49,7 +50,8 @@ export const projects: Project[] = [
       ["Прайсы, аналитика и 1С","Supplier feeds, reporting and 1C","Сервис импорта приводит разные Excel-прайсы к единому формату. Менеджер оформляет заказ на выбранное юрлицо, получает счёт из 1С и анализирует спрос по истории поисков и продаж.","An import service normalizes supplier spreadsheets. Staff select the legal entity for an order, retrieve the 1C invoice and review search and sales history to understand demand."],
       ["SEO большого каталога","Large-catalog SEO","Для открытой витрины разработал отдельное Angular SSR-приложение. Сервер отдаёт готовый HTML, заголовок, описание, канонический URL и структурированные данные Product. Для технических сочетаний фильтров задаётся noindex.","A separate Angular SSR app sends rendered HTML, titles, descriptions, canonical URLs and Product structured data. Technical filter combinations can be excluded from indexing with noindex."],
       ["Карты сайта и IndexNow","Sitemaps and IndexNow","Индекс карт сайта объединяет файлы до 10 000 адресов с датами обновления и отдельные разделы каталога. Сервис формирует товарный фид и поддерживает отправку изменённых URL через IndexNow.","A sitemap index groups files of up to 10,000 URLs with modification dates and category maps. The service builds a product feed and supports notifying IndexNow of changed URLs."]
-    ]
+    ],
+    duration: 10
   },
   {
     slug: "djarviss",
@@ -77,7 +79,8 @@ export const projects: Project[] = [
       ["Связь и уведомления","Communication and notifications","Обсуждения доступны внутри приложения. Отдельный сервис рассылает уведомления по почте и в Telegram, а привязка учётной записи позволяет сотруднику получать сообщения в своём канале.","Teams discuss work in the app. A separate service handles email and Telegram notifications, with account linking for personal delivery."]
     ],
     video: true,
-    diagram: true
+    duration: 10,
+    recording: {ru: "Интерфейс с демонстрационными данными", en: "Interface with demo data"}
   },
   {
     slug: "timpton",
@@ -98,7 +101,8 @@ export const projects: Project[] = [
       ["Подготовка и сервис","Delivery and service","До передачи покупателю фиксируются предпродажные проверки и данные ЭПТС. В дальнейшем дилеру доступны история ТО, сервисные обращения и кампании по обслуживанию.","The portal records pre-delivery checks and digital vehicle passports, then tracks maintenance, service tickets and campaigns."],
       ["Управление продажами","Sales operations","Администратор обновляет линейку моделей, технические регламенты и инструкции. Отчётность позволяет работать со статистикой продаж и остатками у дилеров.","Administrators maintain models, service procedures and instructions. Reporting covers dealer sales and stock."],
       ["Техническое SEO","Technical SEO","Публичный сайт рендерится на сервере. Для страниц моделей и новостей формируются метаданные и карточки Open Graph. Сервер собирает карту сайта из доступных страниц.","The public site renders on the server. Model and news pages include metadata and Open Graph previews, with a sitemap built from available pages."]
-    ]
+    ],
+    duration: 10
   },
   {
     slug: "eurasian",
@@ -118,14 +122,34 @@ export const projects: Project[] = [
       ["Два языка","Two languages","Русская и английская версии имеют собственные URL. Страницы авторов собирают их материалы, а рубрики помогают найти другие публикации по теме.","Russian and English editions have distinct URLs. Author pages group bylines and section pages connect related stories."],
       ["Журнал и архив","Magazine and archive","Читатель переходит от статьи к номеру, просматривает предыдущие выпуски и открывает материалы из архива. Редакция управляет обложками и размещением баннеров.","Readers move from stories to magazine issues and browse the archive. Editors control covers and banner placements."],
       ["Поисковая выдача","Search visibility","Настроил серверный рендеринг, канонические URL, языковые ссылки и JSON-LD. Новости попадают в отдельную карту сайта и RSS. При обновлении CMS сохранил доступ к материалам по прежним адресам.","I implemented server rendering, canonical URLs, language links and JSON-LD. News appears in a dedicated sitemap and RSS feed. Legacy article URLs remain valid after the CMS migration."]
-    ]
+    ],
+    duration: 18,
+    recording: {ru: "Сайт и архивная запись журнала", en: "Website and archive edition"}
+  },
+  {
+    slug: "autocad",
+    title: {ru: "AutoCAD", en: "AutoCAD"},
+    group: "engineering",
+    stack: ["C#",".NET Framework","WPF","AutoCAD","GstarCAD"],
+    summary: {ru: "Библиотека команд для маркировки трубопроводов", en: "A command library for piping annotations"},
+    task: {ru: "На насыщенном чертеже конструктор отмечает трубы, отводы и отдельные участки трассы. При ручной расстановке выносок легко закрыть надпись или пропустить позицию.", en: "A designer needs to identify pipes, elbows and runs on a crowded drawing. Manual annotation can obscure other labels or leave parts unmarked."},
+    solution: {ru: "Разработал библиотеку команд на C# и вынес повторяющиеся операции на панель инструментов САПР. Конструктор выбирает элемент на чертеже, а команда помогает установить выноску и проставить позицию.", en: "I built a C# command library and added frequent actions to a CAD toolbar. The designer selects a drawing element and the command places the leader and its item number."},
+    access: {ru: "Библиотека устанавливается на рабочую станцию конструктора. На архивной записи показана работа с чертежом в GstarCAD.", en: "Installed on designers’ workstations. The archive recording shows a drawing session in GstarCAD."},
+    archive: true,
+    modules: [
+      ["Выбор детали","Selecting a fitting","Инженер выбирает прямой участок или отвод. Команда определяет геометрию элемента и точку, к которой привязывается выноска.","The designer picks a pipe or elbow. The command identifies its geometry and determines where the leader attaches."],
+      ["Размещение марки","Placing a label","Положение надписи можно уточнить курсором. На общем виде судна и на увеличенном участке чертежа сохраняется один порядок действий.","The cursor adjusts label placement. The same workflow works on a full ship drawing and a close-up of a single run."],
+      ["Сверка позиций","Checking item numbers","После расстановки марок конструктор открывает список позиций, находит пропуски и возвращается к нужному участку чертежа.","Once the drawing is annotated, designers inspect the list of numbers, identify gaps and navigate back to individual locations."]
+    ],
+    video: true,
+    duration: 24
   },
   {
     slug: "mscad",
     title: {ru: "MSCAD", en: "MSCAD"},
     group: "engineering",
     stack: ["C#",".NET","WPF","AutoCAD","GstarCAD","Rust"],
-    summary: {ru: "Команды AutoCAD и GstarCAD для проектировщиков", en: "AutoCAD and GstarCAD tools for design engineers"},
+    summary: {ru: "Команды для 3D-моделей, спецификаций и выпуска PDF", en: "3D, specification and PDF commands for CAD"},
     task: {ru: "Конструкторы вручную расставляли позиции на чертежах и готовили комплекты листов к печати.", en: "Designers had to position drawing labels and prepare sets of drawings for printing by hand."},
     solution: {ru: "Разработал команды расстановки выносок без пересечений, выгрузки атрибутов в JSON и пакетной печати DXF в один PDF. Использовал матричные преобразования для работы с геометрией.", en: "I implemented collision-free annotation placement, JSON attribute export and batch printing of DXF files to a single PDF. Matrix transforms handle the drawing geometry."},
     access: {ru: "Плагин для рабочих станций проектировщиков и отдельный сервер на Rust.", en: "A workstation plugin for designers with a dedicated Rust service."},
@@ -137,7 +161,8 @@ export const projects: Project[] = [
       ["Спецификации и обмен","Specifications and data exchange","HULLSPEC работает с корпусной спецификацией. Извлечение атрибутов и экспорт структурированных данных позволяют передать результат в другие инженерные приложения.","HULLSPEC handles hull specifications. Attribute extraction and structured export make drawing data available to other engineering tools."],
       ["DXFTOPDF","DXFTOPDF","Пакетная команда собирает выбранные DXF в общий PDF. Листы идут в естественном порядке имён, а исходные чертежи остаются без изменений.","The batch command combines selected DXF drawings into a single PDF in natural filename order, leaving the original drawings unchanged."]
     ],
-    cover: "mscad-screen"
+    cover: "mscad-screen",
+    duration: 27
   },
   {
     slug: "deepsea",
@@ -149,13 +174,16 @@ export const projects: Project[] = [
     solution: {ru: "Разрабатывал систему управления работами и клиентами. Связал бизнес-процессы с данными проектов и представил производственные показатели на графиках и в 3D.", en: "I worked on client and job management, connected workflows to project data and visualized production status with charts and 3D views."},
     access: {ru: "Корпоративное веб-приложение в инфраструктуре бюро.", en: "A corporate web application hosted by the design bureau."},
     video: true,
-    diagram: true,
     modules: [
       ["График проектирования","Design schedule","Руководитель разбивает проект на разделы и задачи. Диаграмма Ганта показывает сроки и пересечения работ. Учёт времени помогает сопоставить план с фактическими трудозатратами.","Managers organize sections and tasks. A Gantt chart shows deadlines and overlapping work, and time tracking supports planned versus actual effort comparisons."],
       ["Ведомости и материалы","Materials and specifications","Корпус, трубопроводы, оборудование и электрическая часть используют свои спецификации. Сводная ведомость объединяет позиции для расчёта потребности в материалах.","Hull, piping, equipment and electrical disciplines use their own specifications. Consolidated reports bring material requirements together."],
       ["Чертежи и производство","Drawings and production","Конструктор работает с документами, открывает DXF и PDF, просматривает раскрой деталей и данные трубных узлов. Для производства предусмотрены отчёты и контроль массы.","Engineers review DXF and PDF documents, part nesting and pipe spool data. Production tools include reporting and weight control."],
-      ["Рабочие вопросы","Design queries","Обсуждения и замечания сохраняются рядом с проектом. Исполнители могут восстановить ход согласования, открыть нужную документацию и перейти к связанной работе.","Queries and comments stay with the project so the team can review past decisions and return to the relevant documentation."]
-    ]
+      ["Рабочие вопросы","Design queries","Обсуждения и замечания сохраняются рядом с проектом. Исполнители могут восстановить ход согласования, открыть нужную документацию и перейти к связанной работе.","Queries and comments stay with the project so the team can review past decisions and return to the relevant documentation."],
+      ["Просмотр 3D-модели","3D inspection","Из ведомости инженер открывает модель элемента трубопровода, вращает её и сверяет форму участка с данными по позиции.","Engineers open a piping element from the register, rotate its 3D model and compare its shape with the record."]
+    ],
+    duration: 17,
+    archive: true,
+    recording: {ru: "Архивная запись с обезличиванием", en: "Redacted archive footage"}
   },
   {
     slug: "spysee",
@@ -167,13 +195,16 @@ export const projects: Project[] = [
     solution: {ru: "Разработал клиентскую службу Windows, сбор событий и серверный API. Для просмотра активности предусмотрена временная шкала. В отдельном модуле реализовал контроль массового чтения файлов.", en: "I built a Windows service, event collection and a server API. A timeline supports activity review. A separate module monitors high-volume file reads."},
     access: {ru: "Внутренний инструмент для администраторов организации.", en: "An internal tool for authorized system administrators."},
     video: true,
-    diagram: true,
     modules: [
+      ["Обзор рабочих мест","Station overview","В архивной версии миниатюры рабочих столов собраны в сетку. Оператор может прокрутить список, открыть отдельное окно и вернуться к общему обзору.","In the archive version, desktops appear in a thumbnail grid. An operator can scroll through workstations, open a single view and return to the overview."],
       ["Рабочая станция","Workstation","Клиент регистрирует активность и сохраняет события в локальной очереди. При восстановлении связи накопленные записи передаются серверу.","A client records activity in a local queue and transfers pending events to the server when connectivity returns."],
       ["Временная шкала","Event timeline","История по времени помогает сопоставить действия пользователя, состояние рабочего места и события доступа к файлам. Просмотр предназначен для уполномоченных сотрудников.","A chronological view helps authorized staff correlate user activity, workstation status and file access events."],
       ["Защита данных","Data protection","Клиент отслеживает нетипичный объём чтения файлов на защищённом ресурсе. При срабатывании правила формируется событие и ограничивается доступ к этому ресурсу.","The client watches for unusual read volumes on a protected file share. A matching rule records an event and limits access to that resource."],
       ["Развёртывание","Distribution","Установщик и механизм обновления упрощают сопровождение парка Windows-компьютеров. API принимает телеметрию и обслуживает обновления клиента.","An installer and update mechanism support a fleet of Windows computers. The API receives telemetry and distributes client updates."]
-    ]
+    ],
+    duration: 18,
+    archive: true,
+    recording: {ru: "Архивная запись с обезличиванием", en: "Redacted archive footage"}
   },
   {
     slug: "foran",
@@ -189,14 +220,16 @@ export const projects: Project[] = [
       ["Просмотр и сечения","Inspection and clipping","При выборе детали клиент подсвечивает контур и фокусирует камеру. Плоскость сечения обрабатывается шейдером и позволяет рассмотреть внутренние элементы корпуса.","Selecting a part highlights its outline and focuses the camera. Shader-based clipping exposes internal hull components."],
       ["Выпуск отчётов","Reports","Отдельные инструменты извлекают из Oracle данные корпусных деталей, труб и помещений. Структурированные выгрузки в Excel используют для сверки спецификаций и подготовки заказа материалов.","Companion tools read hull, piping and room data from Oracle. Excel exports support specification checks and material purchasing."]
     ],
-    cover: "wire"
+    video: true,
+    duration: 15,
+    recording: {ru: "Кадры из просмотрщика", en: "Viewer screenshots"}
   },
   {
     slug: "charoit-design",
     title: {ru: "Charoit Design", en: "Charoit Design"},
     group: "engineering",
     stack: ["Angular","SSR","Rust","3D"],
-    summary: {ru: "Сайт проектно-конструкторского бюро ЧАРОИТ", en: "Public website for the Charoit design bureau"},
+    summary: {ru: "Лендинг проектно-конструкторского бюро ЧАРОИТ", en: "Landing page for the Charoit design bureau"},
     task: {ru: "Заказчику важно увидеть, как выглядит будущее судно и на каких этапах бюро участвует в проекте.", en: "Clients need to see the vessel design and understand the stages that the bureau supports."},
     solution: {ru: "Собрал страницы услуг и проектов с визуализациями судов. Добавил редактор новостей и обработку материалов из файлов для публикации.", en: "I built service and project pages with vessel visualizations, a news editor and a workflow for preparing articles from files."},
     access: {ru: "Открытый сайт с серверным рендерингом и закрытым редактором публикаций.", en: "Public server-rendered website with a private publishing interface."},
@@ -207,39 +240,29 @@ export const projects: Project[] = [
       ["Судно в деталях","Vessel details","Для каждого проекта предусмотрены отдельная страница, изображения и технические характеристики. Визуализация показывает форму корпуса и устройство судна.","Each vessel has a project page, imagery and technical specifications. Visualizations show the hull shape and vessel layout."],
       ["Услуги и публикации","Services and publishing","Возможности бюро собраны по этапам проектирования и строительства. Редактор новостей позволяет сотрудникам готовить материалы и загружать изображения без изменения кода.","Services follow the design and construction stages. A news editor lets staff prepare stories and upload media independently."],
       ["Поисковая оптимизация","Technical SEO","Сервер отдаёт страницы с заголовками и описаниями. Канонические ссылки, структурированные данные и карта сайта связывают проекты, услуги и новости с постоянными адресами.","The server returns pages with titles and descriptions. Canonical links, structured data and a sitemap give projects, services and news stable addresses."]
-    ]
+    ],
+    duration: 10
   },
   {
     slug: "charoit",
-    title: {ru: "Charoit Tasks", en: "Charoit Tasks"},
-    group: "engineering",
-    stack: ["Angular","Rust","Axum"],
-    summary: {ru: "Задачник ЧАРОИТ для инженерной команды", en: "Task management for Charoit engineers"},
-    task: {ru: "Инженерам нужен общий реестр документации, вопросов и задач по каждому проекту.", en: "Engineers need a shared register of documents, open questions and tasks for each project."},
-    solution: {ru: "Связал проекты, задачи, технические вопросы и документацию. Добавил поиск по судовым правилам с помощью ИИ и проверкой источников.", en: "I connected projects, tasks, technical queries and documents. I added AI-assisted search over maritime rules with source references."},
-    access: {ru: "Внутренняя веб-платформа для проектной команды.", en: "An internal web platform for the design team."},
-    modules: [
-      ["Задачи конструкторов","Engineering tasks","Исполнитель видит контекст проекта и список работ. Отдельный раздел вопросов помогает зафиксировать, какое решение требуется и к какому проекту оно относится.","Engineers see their work in the context of a project. A query register captures open decisions and the project each belongs to."],
-      ["Технический документооборот","Engineering documents","Для документации есть реестр. Команда может работать с материалами проекта и обсуждать технические вопросы в одном приложении.","A document register gives teams a shared place to consult project materials and discuss technical questions."],
-      ["Поиск по судовым правилам","Maritime rules assistant","Инженер задаёт вопрос обычным языком. Поиск подбирает фрагменты нормативных документов, затем модель формирует ответ с привязкой к пунктам правил. История запросов доступна в кабинете.","An engineer asks a question in natural language. The system retrieves relevant passages, then a model drafts an answer with clause references. The workspace preserves the query history."]
-    ],
-    cover: "tasks"
-  },
-  {
-    slug: "the-projects",
     title: {ru: "Charoit Projects", en: "Charoit Projects"},
     group: "engineering",
-    stack: ["Angular","Rust","Axum","PostgreSQL"],
-    summary: {ru: "Кабинет заказчика проектного бюро ЧАРОИТ", en: "Customer workspace for the Charoit design bureau"},
-    task: {ru: "Заказчику нужен доступ к согласованным материалам без доступа ко всей системе бюро.", en: "A client needs the agreed project records without full access to the bureau’s internal systems."},
-    solution: {ru: "Разработал отдельный кабинет с обзором проекта, реестром документов, чатом и доступом к библиотеке судовых правил.", en: "I built a separate portal with a project overview, document register, chat and maritime rules library."},
-    access: {ru: "Независимое веб-приложение с доступом по учётной записи.", en: "A standalone web application for authorized customers."},
+    stack: ["Angular","Rust","Axum","PostgreSQL","RAG"],
+    summary: {ru: "Ведение проектов конструкторского бюро ЧАРОИТ", en: "Project management for the Charoit design bureau"},
+    task: {ru: "Руководитель проекта координирует конструкторов, отслеживает выпуск документации и согласует изменения с заказчиком. Для каждой задачи нужно видеть срок, ответственного и актуальную ревизию чертежа.", en: "A project lead coordinates engineers, tracks document releases and reviews changes with the client. Each task needs an owner, a deadline and the current drawing revision."},
+    solution: {ru: "Связал карточку проекта с задачами, документами и книгой технических вопросов. Добавил канбан, отчёты по проектам и поиск по судовым правилам с ответами по источникам.", en: "I connected project records to tasks, documents and an engineering issue register. I added a Kanban board, project reports and a ship regulations assistant that cites its sources."},
+    access: {ru: "Внутри бюро инженеры работают в общем реестре. Для заказчика предусмотрен отдельный кабинет с согласованными документами и обсуждениями по его проекту.", en: "Engineers share a workspace inside the bureau. A separate client portal gives customers access to approved documents and discussions for their own project."},
     modules: [
-      ["Обзор проекта","Project overview","Заказчик открывает отдельную страницу с описанием объекта и связанными материалами. Состав доступной информации ограничен конкретным проектом.","The client opens a dedicated project overview with related materials. Access is scoped to the assigned project."],
-      ["Реестр документов","Document register","Проектная документация собрана в реестре. Участники могут найти нужный материал и обсудить вопросы в проектном чате.","The register groups project documents in one place. Participants can find a record and discuss it in the project chat."],
-      ["Справочная система","Reference library","Кабинет подключён к библиотеке судовых правил. Справочный поиск помогает сверить требования при рассмотрении технических решений.","The portal integrates a maritime rules library so clients can reference applicable requirements while reviewing design decisions."]
+      ["Карточка проекта","Project record","Номер, название и руководитель объединяют работы по одному судну. Из карточки можно перейти к задачам и материалам проекта.","The project code, title and lead connect work on a vessel. Engineers can find its tasks and documents from the project record."],
+      ["Список и канбан","List and board","В таблице можно сравнить сроки и исполнителей. На доске видно, какие чертежи ещё в работе, какие проходят проверку и какие готовы к поставке.","The table compares owners and deadlines. The board shows which drawings are in progress, under review or ready for delivery."],
+      ["Документы и ревизии","Documents and revisions","У задачи есть обозначение документа, ревизия и отдел. Реестр помогает отобрать документацию конкретного проекта и найти нужный комплект.","Tasks carry a document number, revision and department. Engineers filter the register by project to find a drawing set."],
+      ["Книга вопросов","Engineering issues","Команда фиксирует вопрос, назначает ответственного и сохраняет согласованное решение вместе с перепиской по проекту.","The team logs an issue, assigns responsibility and keeps the resolution with the project discussion."],
+      ["Поиск по судовым правилам","Maritime rules assistant","Инженер задаёт вопрос обычным языком. Поиск подбирает фрагменты нормативных документов, затем модель формирует ответ с привязкой к пунктам правил. История запросов доступна в кабинете.","An engineer asks a question in natural language. The system retrieves relevant passages, then a model drafts an answer with clause references. The workspace preserves the query history."],
+      ["Кабинет заказчика","Client portal","Заказчик видит обзор проекта, реестр переданных документов и чат. Доступ ограничен материалами его проекта.","Customers can view the project overview, released documents and chat. Access is limited to their own project."]
     ],
-    cover: "customer"
+    video: true,
+    duration: 18,
+    recording: {ru: "Интерфейс с демонстрационными данными", en: "Interface with demo data"}
   },
   {
     slug: "eurasian24",
@@ -256,7 +279,8 @@ export const projects: Project[] = [
       ["Подготовка сюжета","Story preparation","Редакция работает с текстом новости, переводами, озвучкой и видеорядом. Сценарий подготовки объединяет материалы одного выпуска и его языковые версии.","Editors work with news copy, translations, narration and footage. A production workflow keeps each story and its language editions together."],
       ["Вещание","Streaming","Веб-клиент объединяет потоковое видео, рубрики и материалы редакции. Мобильный интерфейс адаптирован для просмотра трансляции на телефоне.","A web client combines streaming, sections and editorial content. The mobile interface adapts playback to phones."],
       ["Мониторинг","Monitoring","Отдельное Android-приложение позволяет следить за состоянием компонентов и управлять подготовкой публикаций вдали от рабочей станции.","A dedicated Android app monitors components and controls publishing away from the production workstation."]
-    ]
+    ],
+    duration: 10
   },
   {
     slug: "luckq",
@@ -271,7 +295,9 @@ export const projects: Project[] = [
       ["Рубрики и интервью","Sections and interviews","Материалы распределены по темам и форматам. У интервью, обзоров книг, статей о кино и искусстве свои страницы и навигация.","Dedicated sections organize interviews, book reviews, film coverage and art features by theme and format."],
       ["Работа с медиа","Media workflow","В административной части редактор загружает иллюстрации и связывает их с публикациями. Scala API отвечает за метаданные и передачу файлов.","Editors upload illustrations and associate them with publications. A Scala API manages metadata and file delivery."]
     ],
-    cover: "luckq"
+    url: "https://luckq.org/",
+    video: true,
+    duration: 18
   },
   {
     slug: "consortium",
@@ -289,22 +315,8 @@ export const projects: Project[] = [
       ["Два языка","Two languages","Для русской и казахской версий реализована отдельная навигация. При переключении языка у посетителя сохраняется понятная структура разделов.","Russian and Kazakh editions have their own navigation and share the same section structure."],
       ["Каталог медиа","Media directory","Страницы направляют посетителя к изданиям и контактам. Для презентации журнала используются обложки и тематические материалы выпусков.","Pages connect visitors with publications and contacts. Issue covers and selected features introduce the magazine."],
       ["Поисковая индексация","Search indexing","HTML формируется на сервере. Ссылки hreflang обозначают языковые варианты, а canonical указывает основной адрес каждой страницы.","The server renders HTML. Language alternatives use hreflang, while canonical links identify each page’s primary URL."]
-    ]
-  },
-  {
-    slug: "marking",
-    title: {ru: "Сверка маркировки", en: "Label reconciliation"},
-    group: "business",
-    stack: ["Excel","Python"],
-    summary: {ru: "Сверка складских остатков с отчётами для «Честного знака»", en: "Stock reconciliation for product labeling"},
-    task: {ru: "При проверке маркировки нужно сопоставить остатки товаров с разрозненными таможенными отчётами.", en: "A labeling review requires matching stock balances against a collection of customs reports."},
-    solution: {ru: "Подготовил базу отчётов и повторяемую процедуру сверки. Позиции, которые требуют дополнительной проверки, можно рассмотреть отдельно.", en: "I assembled a report database and a repeatable matching procedure that separates items requiring manual review."},
-    access: {ru: "Внутренний инструмент проверки данных для склада.", en: "An internal data review tool for warehouse staff."},
-    modules: [
-      ["Загрузка отчётов","Report ingestion","Входные документы приводятся к сопоставимому виду. Отчёты и текущие складские остатки можно проверять совместно.","Incoming reports are normalized so that warehouse balances and customs records can be checked together."],
-      ["Разбор расхождений","Discrepancy review","Итоговая выборка выделяет строки для ручной проверки. Сотрудник может повторить сверку после обновления остатков или загрузки нового отчёта.","The output flags records for human review. Staff can rerun the comparison after new reports or stock updates arrive."]
     ],
-    cover: "marking"
+    duration: 18
   },
   {
     slug: "bitlab",
@@ -320,7 +332,8 @@ export const projects: Project[] = [
     modules: [
       ["Структура услуг","Services","На отдельных экранах представлены компетенции команды, технологии и варианты сотрудничества. Для мобильного экрана блоки выстраиваются в одну колонку.","Dedicated views introduce the team’s expertise, tools and engagement options. Content collapses into a single column on mobile."],
       ["Обратная связь","Contact flow","Фронтенд собирает обращение посетителя и передаёт его в сервис NestJS. Видеозапись показывает переходы между основными разделами сайта.","The frontend sends inquiries to a NestJS service. The recording demonstrates navigation between the main sections."]
-    ]
+    ],
+    duration: 10
   },
   {
     slug: "nautic_rus",
@@ -336,11 +349,12 @@ export const projects: Project[] = [
     modules: [
       ["Флот и проекты","Vessel catalog","В каталоге у каждого судна есть собственная карточка. Посетитель может открыть визуализацию, рассмотреть общий вид и изучить характеристики.","Each vessel has a dedicated card linking to visualizations, general arrangement views and specifications."],
       ["Подача технических материалов","Engineering media","На странице проекта объединены изображения, чертежи и галерея интерьеров. Материалы доступны и в мобильной версии сайта.","A project page combines renders, drawings and interior views. The same materials remain accessible on mobile."]
-    ]
+    ],
+    duration: 10
   },
   {
     slug: "fest",
-    title: {ru: "NauticFest", en: "NauticFest"},
+    title: {ru: "Nautic Fest", en: "Nautic Fest"},
     group: "business",
     stack: ["Angular","Scala"],
     summary: {ru: "Регистрация участников спортивного фестиваля", en: "Registration for a sports festival"},
@@ -352,23 +366,8 @@ export const projects: Project[] = [
     modules: [
       ["Выбор дисциплины","Event discovery","Со смартфона участник открывает программу, знакомится с условиями и выбирает интересующий вид спорта.","Participants open the program on a phone, review the rules and choose a sport."],
       ["Регистрация","Registration","Форма собирает данные участника и связывает его с командой. Организаторы получают заявки в общей системе мероприятия.","The registration form associates entrants with teams. Organizers receive applications in a central event system."]
-    ]
-  },
-  {
-    slug: "pdf-links",
-    title: {ru: "QR Code PDF Linker", en: "QR Code PDF Linker"},
-    group: "tools",
-    stack: ["C#",".NET","WinForms","ZXing","iText"],
-    summary: {ru: "Кликабельные ссылки из QR-кодов в документах", en: "Clickable links from QR codes in PDF files"},
-    task: {ru: "При чтении PDF с экрана неудобно сканировать QR-код вторым устройством. Ссылка должна открываться прямо из документа.", en: "A reader viewing a PDF on screen should be able to follow a QR link without a second device."},
-    solution: {ru: "Создал утилиту, которая находит QR-коды на страницах PDF и добавляет в соответствующие области гиперссылки. Макет страницы остаётся прежним.", en: "I built a utility that locates QR codes on PDF pages and overlays clickable links at their coordinates without changing the layout."},
-    access: {ru: "Исходный код доступен на GitHub. Документы можно обрабатывать локально.", en: "Source code on GitHub for local document processing."},
-    url: "https://github.com/redwick/qr-code-to-href",
-    modules: [
-      ["Распознавание","Recognition","Утилита поочерёдно обрабатывает страницы документа. Для каждой страницы библиотека распознавания возвращает содержимое QR-кодов и координаты меток.","The utility processes pages in sequence. For each page the barcode reader returns decoded values and location points."],
-      ["Перенос координат","Coordinate mapping","Программа пересчитывает координаты из пикселей изображения в систему координат страницы PDF и создаёт прямоугольную область ссылки поверх каждого кода.","Image coordinates are converted to PDF page space, placing a rectangular link annotation over each code."]
     ],
-    cover: "pdf-links"
+    duration: 10
   },
   {
     slug: "starters",
@@ -385,6 +384,7 @@ export const projects: Project[] = [
       ["Модели и поиск","Models and search","TypeScript-клиент подключается к совместимому с OpenAI API и проверяет формат ответа. Утилита на Go собирает XML-карту сайта и исключает повторяющиеся адреса.","A TypeScript client validates replies from an OpenAI-compatible API. A Go utility builds XML sitemaps and removes duplicate URLs."],
       ["Интерфейсы и чертежи","Interfaces and drawings","Angular-плеер воспроизводит локальные файлы без загрузки на сервер. Утилита C# читает отрезки из DXF и считает длину по слоям чертежа.","An Angular player reviews local files without uploading them. A C# utility reads DXF lines and totals lengths by layer."]
     ],
-    cover: "starters"
+    video: true,
+    duration: 17
   }
 ];
