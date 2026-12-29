@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title">
+  <title id="title">Engineering Starters</title>
+  <defs>
+    <radialGradient id="space" cx="46%" cy="47%" r="74%">
+      <stop stop-color="#394265"/><stop offset=".62" stop-color="#141932"/><stop offset="1" stop-color="#080c19"/>
+    </radialGradient>
+    <linearGradient id="surface" x2=".95" y2=".95">
+      <stop stop-color="#54628a"/><stop offset=".42" stop-color="#30385c"/><stop offset="1" stop-color="#151b34"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#556795"/><stop offset=".065" stop-color="#151b3d"/><stop offset=".44" stop-color="#454a71"/><stop offset=".5" stop-color="#8896be"/><stop offset=".56" stop-color="#222942"/><stop offset=".94" stop-color="#11162b"/><stop offset="1" stop-color="#53638b"/>
+    </linearGradient>
+    <linearGradient id="copper" x2=".9" y2="1">
+      <stop stop-color="#ffe2ac"/><stop offset=".24" stop-color="#ffae6c"/><stop offset=".66" stop-color="#ff632d"/><stop offset="1" stop-color="#f64419"/>
+    </linearGradient>
+    <linearGradient id="amber">
+      <stop stop-color="#ff7c37"/><stop offset=".15" stop-color="#cd3319"/><stop offset=".48" stop-color="#ff622e"/><stop offset=".5" stop-color="#ffaf6d"/><stop offset=".56" stop-color="#e0410c"/><stop offset="1" stop-color="#872012"/>
+    </linearGradient>
+    <pattern id="grid" width="148" height="80" patternUnits="userSpaceOnUse"><path d="M0 40L74 0l74 40-74 40z" fill="none" stroke="#718bcc" stroke-opacity=".23" stroke-width="1.5"/></pattern>
+    <path id="top" d="M-330 -25L-47 -178Q0 -203 47 -178L330 -25Q377 0 330 25L47 178Q0 203 -47 178L-330 25Q-377 0 -330 -25Z"/>
+    <path id="side" d="M-354 0V58Q-354 73 -330 84L-47 237Q0 262 47 237L330 84Q354 71 354 58V0Z"/>
+    <g id="dark">
+      <use href="#side" fill="url(#edge)" stroke="#7584ac" stroke-width="2"/>
+      <use href="#top" fill="url(#surface)" stroke="#a9b8e3" stroke-width="3"/>
+      <path d="M-277 84l98 53m14 7 12 7m14 7 12 7" stroke="#adc4ff" stroke-width="7" stroke-linecap="round"/>
+      <path d="M214 120l62-34" stroke="#ffa278" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    <filter id="glow" x="-60%" y="-70%" width="220%" height="240%"><feGaussianBlur stdDeviation="30"/></filter>
+    <g id="circuit" fill="none" stroke-width="3" stroke="#a2c2ff">
+      <path d="M0 432L171 341l113 61 147-81h73M39 511l161-86 132 72 102-56M0 225l108 59 213-115 92 50M130 861l275-149 116 63 161-87M397 0l174 93-66 36"/>
+      <g fill="#e1edff"><circle cx="171" cy="341" r="7"/><circle cx="332" cy="497" r="7"/><circle cx="321" cy="169" r="7"/><circle cx="405" cy="712" r="7"/><circle cx="571" cy="93" r="7"/></g>
+    </g>
+  </defs>
+  <path fill="url(#space)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#grid)" d="M0 0h1600v900H0z"/>
+  <g opacity=".56"><use href="#circuit"/><use href="#circuit" transform="translate(1600 900) rotate(180)"/></g>
+  <g transform="translate(800 588)">
+    <use href="#top" transform="translate(0 76)" fill="#05060c" filter="url(#glow)"/>
+    <use href="#dark"/>
+    <use href="#top" transform="translate(0 -38)" fill="#fa4d1f" opacity=".8" filter="url(#glow)"/>
+    <use href="#dark" y="-139"/>
+    <use href="#top" transform="translate(0 -160)" fill="#ff7b32" opacity=".8" filter="url(#glow)"/>
+    <g transform="translate(0 -280)">
+      <use href="#side" fill="url(#amber)"/>
+      <use href="#top" fill="url(#copper)" stroke="#ffcd90" stroke-width="4"/>
+      <g transform="matrix(1 .54 -1 .54 0 0)" stroke="#281821" stroke-linecap="round" stroke-linejoin="round" stroke-width="20" fill="none">
+        <path d="M-51 -31l-40 39 40 38M51 -46l40 38-40 39M18 -73l-36 146"/>
+      </g>
+    </g>
+  </g>
+  <g fill="#ffa375"><circle cx="284" cy="402" r="9"/><circle cx="1316" cy="498" r="9"/><circle cx="348" cy="744" r="7"/><circle cx="1252" cy="156" r="7"/></g>
+</svg>

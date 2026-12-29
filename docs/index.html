@@ -12,6 +12,15 @@
   <base href="/cv/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f8f5">
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem('cv-theme'); } catch {}
+      const dark = theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      if (dark) document.querySelector('meta[name=theme-color]').content = '#141618';
+    })();
+  </script>
   <meta name="description" content="Богдан Исаев. ERP, CRM, B2B-порталы, инженерные приложения и IT-инфраструктура для бизнеса под ключ. Проекты и резюме.">
   <meta property="og:title" content="Богдан Исаев | Проекты и резюме">
   <meta property="og:image" content="https://redwick.ru/cv/media/preview.jpg">
@@ -25,6 +34,6 @@
   <link rel="icon" href="bi.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:Onest;src:url(/cv/fonts/onest-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:Onest;src:url(/cv/fonts/onest-cyrillic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0400-052F,U+2116}:root{--ink:#171816;--paper:#f8f8f5;--accent:#ff5325;--muted:#595b57;--line:#d5d6d1;--space:clamp(62px,7vw,114px);--nav:82px}*{box-sizing:border-box}html{scroll-padding-top:var(--nav)}body{margin:0;color:var(--ink);background:var(--paper);font:500 16px/1.5 Onest,Arial,sans-serif;-webkit-font-smoothing:antialiased}body:has(.cinema[open]){overflow:hidden}@media (max-width:900px){:root{--nav:70px}}@media (max-width:735px){:root{--space:55px;--nav:64px}}@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}</style><link rel="stylesheet" href="styles-KDRT75HD.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles-KDRT75HD.css"></noscript></head>
-<body><app-root></app-root><script src="polyfills-EQXJKH7W.js" type="module"></script><script src="main-QU4PCSXS.js" type="module"></script></body>
+<style>@font-face{font-family:Onest;src:url(/cv/fonts/onest-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:Onest;src:url(/cv/fonts/onest-cyrillic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0400-052F,U+2116}:root{--ink:#171816;--paper:#f8f8f5;--accent:#ff5325;--muted:#595b57;--line:#d5d6d1;--space:clamp(62px,7vw,114px);--nav:82px}:root{color-scheme:light;--surface:#e8e9e3;--dim:#63655f;--accent-text:#a53614;--bar:#f8f8f5ed;--ghost:#adada7;--trace:#7c7f7a}*{box-sizing:border-box}html{scroll-padding-top:var(--nav)}body{margin:0;color:var(--ink);background:var(--paper);font:500 16px/1.5 Onest,Arial,sans-serif;-webkit-font-smoothing:antialiased}body:has(.cinema[open]){overflow:hidden}@media (max-width:900px){:root{--nav:70px}}@media (max-width:735px){:root{--space:55px;--nav:64px}}@media (prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}</style><link rel="stylesheet" href="styles-IWIIUQFX.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles-IWIIUQFX.css"></noscript></head>
+<body><app-root></app-root><script src="polyfills-EQXJKH7W.js" type="module"></script><script src="main-4VM4VOUE.js" type="module"></script></body>
 </html>

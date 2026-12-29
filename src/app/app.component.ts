@@ -13,6 +13,14 @@ export class AppComponent {
   l = inject(LangService);
   router = inject(Router);
   menu = false;
+  dark = document.documentElement.dataset['theme'] === 'dark';
+  toggleTheme() {
+    this.dark = !this.dark;
+    const theme = this.dark ? 'dark' : 'light';
+    document.documentElement.dataset['theme'] = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', this.dark ? '#141618' : '#f8f8f5');
+    try { localStorage.setItem('cv-theme', theme); } catch { /* Storage is optional. */ }
+  }
   year = new Date().getFullYear();
   constructor() {
     inject(ViewportScroller).setOffset(() => [0, document.querySelector('header')?.offsetHeight ?? 0]);

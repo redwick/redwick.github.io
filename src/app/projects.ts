@@ -17,8 +17,8 @@ export interface Project {
   access: Copy;
   stack: string[];
   url?: string;
-  video: true;
-  duration: number;
+  video?: true;
+  duration?: number;
   recording?: Copy;
   archive?: boolean;
   cover?: string;
@@ -102,7 +102,7 @@ export const projects: Project[] = [
       ["Управление продажами","Sales operations","Администратор обновляет линейку моделей, технические регламенты и инструкции. Отчётность позволяет работать со статистикой продаж и остатками у дилеров.","Administrators maintain models, service procedures and instructions. Reporting covers dealer sales and stock."],
       ["Техническое SEO","Technical SEO","Публичный сайт рендерится на сервере. Для страниц моделей и новостей формируются метаданные и карточки Open Graph. Сервер собирает карту сайта из доступных страниц.","The public site renders on the server. Model and news pages include metadata and Open Graph previews, with a sitemap built from available pages."]
     ],
-    duration: 10
+    duration: 12
   },
   {
     slug: "eurasian",
@@ -123,46 +123,30 @@ export const projects: Project[] = [
       ["Журнал и архив","Magazine and archive","Читатель переходит от статьи к номеру, просматривает предыдущие выпуски и открывает материалы из архива. Редакция управляет обложками и размещением баннеров.","Readers move from stories to magazine issues and browse the archive. Editors control covers and banner placements."],
       ["Поисковая выдача","Search visibility","Настроил серверный рендеринг, канонические URL, языковые ссылки и JSON-LD. Новости попадают в отдельную карту сайта и RSS. При обновлении CMS сохранил доступ к материалам по прежним адресам.","I implemented server rendering, canonical URLs, language links and JSON-LD. News appears in a dedicated sitemap and RSS feed. Legacy article URLs remain valid after the CMS migration."]
     ],
-    duration: 18,
-    recording: {ru: "Сайт и архивная запись журнала", en: "Website and archive edition"}
-  },
-  {
-    slug: "autocad",
-    title: {ru: "AutoCAD", en: "AutoCAD"},
-    group: "engineering",
-    stack: ["C#",".NET Framework","WPF","AutoCAD","GstarCAD"],
-    summary: {ru: "Библиотека команд для маркировки трубопроводов", en: "A command library for piping annotations"},
-    task: {ru: "На насыщенном чертеже конструктор отмечает трубы, отводы и отдельные участки трассы. При ручной расстановке выносок легко закрыть надпись или пропустить позицию.", en: "A designer needs to identify pipes, elbows and runs on a crowded drawing. Manual annotation can obscure other labels or leave parts unmarked."},
-    solution: {ru: "Разработал библиотеку команд на C# и вынес повторяющиеся операции на панель инструментов САПР. Конструктор выбирает элемент на чертеже, а команда помогает установить выноску и проставить позицию.", en: "I built a C# command library and added frequent actions to a CAD toolbar. The designer selects a drawing element and the command places the leader and its item number."},
-    access: {ru: "Библиотека устанавливается на рабочую станцию конструктора. На архивной записи показана работа с чертежом в GstarCAD.", en: "Installed on designers’ workstations. The archive recording shows a drawing session in GstarCAD."},
-    archive: true,
-    modules: [
-      ["Выбор детали","Selecting a fitting","Инженер выбирает прямой участок или отвод. Команда определяет геометрию элемента и точку, к которой привязывается выноска.","The designer picks a pipe or elbow. The command identifies its geometry and determines where the leader attaches."],
-      ["Размещение марки","Placing a label","Положение надписи можно уточнить курсором. На общем виде судна и на увеличенном участке чертежа сохраняется один порядок действий.","The cursor adjusts label placement. The same workflow works on a full ship drawing and a close-up of a single run."],
-      ["Сверка позиций","Checking item numbers","После расстановки марок конструктор открывает список позиций, находит пропуски и возвращается к нужному участку чертежа.","Once the drawing is annotated, designers inspect the list of numbers, identify gaps and navigate back to individual locations."]
-    ],
-    video: true,
-    duration: 24
+    duration: 12
   },
   {
     slug: "mscad",
     title: {ru: "MSCAD", en: "MSCAD"},
     group: "engineering",
     stack: ["C#",".NET","WPF","AutoCAD","GstarCAD","Rust"],
-    summary: {ru: "Команды для 3D-моделей, спецификаций и выпуска PDF", en: "3D, specification and PDF commands for CAD"},
-    task: {ru: "Конструкторы вручную расставляли позиции на чертежах и готовили комплекты листов к печати.", en: "Designers had to position drawing labels and prepare sets of drawings for printing by hand."},
-    solution: {ru: "Разработал команды расстановки выносок без пересечений, выгрузки атрибутов в JSON и пакетной печати DXF в один PDF. Использовал матричные преобразования для работы с геометрией.", en: "I implemented collision-free annotation placement, JSON attribute export and batch printing of DXF files to a single PDF. Matrix transforms handle the drawing geometry."},
-    access: {ru: "Плагин для рабочих станций проектировщиков и отдельный сервер на Rust.", en: "A workstation plugin for designers with a dedicated Rust service."},
+    summary: {ru: "Библиотека команд AutoCAD и GstarCAD для конструкторского бюро", en: "An AutoCAD and GstarCAD command library for design bureaus"},
+    task: {ru: "В КБ разные отделы готовят чертежи, проверяют геометрию, составляют спецификации и выпускают комплекты документации. Если каждый инженер вручную настраивает слои и переносит данные между файлами, правку приходится повторять в нескольких местах.", en: "Design teams draft drawings, review geometry, compile specifications and issue document sets. When engineers set up layers and copy data by hand, a revision can require the same change in multiple files."},
+    solution: {ru: "Объединил повседневные операции в библиотеку команд для AutoCAD и GstarCAD. Инженер выбирает проект и блок, работает с деталями корпуса и объёмными моделями, расставляет позиции, получает спецификацию и отправляет комплект листов в печать.", en: "I brought common drafting operations together in a library for AutoCAD and GstarCAD. Engineers select a project and block, work with hull parts and solids, place annotations, generate specifications and print drawing sets."},
+    access: {ru: "Команды запускаются с панели САПР или из командной строки на рабочем месте конструктора. Серверный модуль на Rust передаёт сведения по проектам и деталям. В архивном видео показаны операции в GstarCAD.", en: "Engineers run commands from the CAD toolbar or command line. A Rust service provides project and part records. The archive video shows workflows in GstarCAD."},
     video: true,
     archive: true,
     modules: [
-      ["Позиции на чертежах","Drawing callouts","Команда определяет геометрию элемента, рассчитывает положение выноски и ищет свободное место для надписи. Конструктор отмечает трубу или фасонную деталь прямо на чертеже.","The command reads the geometry, calculates leader positions and looks for free label space. Designers can mark pipes and fittings directly on the drawing."],
+      ["Оформление чертежей","Drawing standards","Команды переключают рабочие слои, настраивают порядок отображения и отмечают изменения на листах. Отдельные инструменты объединяют геометрию, повторяют построения и очищают чертёж.","Commands switch layers, set display order and mark revisions on sheets. Other tools join geometry, repeat drawing operations and purge unused objects."],
+      ["Корпусные конструкции","Hull structures","Конструктор выбирает проект, блок и материал. Команды HV и SMAT связывают чертёж с данными блока, а DRL сверяет детали с уже нанесёнными позициями перед размещением меток.","Engineers choose a project, block and material. HV and SMAT connect drawings to block data. DRL compares the part list with existing labels before placing new ones."],
       ["MS3DMODEL и MS3DSLICE","MS3DMODEL and MS3DSLICE","Первая команда формирует модель из объёмных тел. Вторая строит сечение выбранных тел плоскостью, чтобы проверить внутреннюю геометрию.","The first command creates a model of solid bodies. The second cuts selected solids with a plane for internal geometry inspection."],
-      ["Спецификации и обмен","Specifications and data exchange","HULLSPEC работает с корпусной спецификацией. Извлечение атрибутов и экспорт структурированных данных позволяют передать результат в другие инженерные приложения.","HULLSPEC handles hull specifications. Attribute extraction and structured export make drawing data available to other engineering tools."],
-      ["DXFTOPDF","DXFTOPDF","Пакетная команда собирает выбранные DXF в общий PDF. Листы идут в естественном порядке имён, а исходные чертежи остаются без изменений.","The batch command combines selected DXF drawings into a single PDF in natural filename order, leaving the original drawings unchanged."]
+      ["Позиции и выноски","Item numbers and leaders","Библиотека помогает отметить детали на чертеже, найти пропуски в нумерации и проверить расположение выносок. Для труб и отводов учитывается геометрия выбранного элемента.","Tools place item numbers, find gaps in numbering and check leader positions. For pipes and elbows, placement accounts for the geometry of the selected part."],
+      ["Спецификации и данные","Specifications and data","HULLSPEC открывает форму корпусной спецификации. Инженер сохраняет результат в файл. Для передачи сведений в другие приложения предусмотрены извлечение атрибутов и выгрузка JSON.","HULLSPEC opens a hull specification form and saves the result to a file. Attribute extraction and JSON export supply drawing data to other engineering applications."],
+      ["Обработка DXF и выпуск PDF","DXF processing and PDF output","MSDXFBATCH обрабатывает папку чертежей. DXFTOPDF собирает выбранные листы в один PDF формата A4 в естественном порядке имён. Во время печати виден прогресс, операцию можно отменить. Исходные DXF остаются без изменений.","MSDXFBATCH processes a drawing folder. DXFTOPDF combines selected sheets into an A4 PDF in natural filename order. A progress dialog supports cancellation, while the original DXF files remain unchanged."]
     ],
     cover: "mscad-screen",
-    duration: 27
+    duration: 30,
+    recording: {ru: "Архив работы с чертежами в GstarCAD", en: "GstarCAD drawing archive"}
   },
   {
     slug: "deepsea",
@@ -181,7 +165,7 @@ export const projects: Project[] = [
       ["Рабочие вопросы","Design queries","Обсуждения и замечания сохраняются рядом с проектом. Исполнители могут восстановить ход согласования, открыть нужную документацию и перейти к связанной работе.","Queries and comments stay with the project so the team can review past decisions and return to the relevant documentation."],
       ["Просмотр 3D-модели","3D inspection","Из ведомости инженер открывает модель элемента трубопровода, вращает её и сверяет форму участка с данными по позиции.","Engineers open a piping element from the register, rotate its 3D model and compare its shape with the record."]
     ],
-    duration: 17,
+    duration: 12,
     archive: true,
     recording: {ru: "Архивная запись с обезличиванием", en: "Redacted archive footage"}
   },
@@ -189,40 +173,21 @@ export const projects: Project[] = [
     slug: "spysee",
     title: {ru: "SpySee", en: "SpySee"},
     group: "tools",
-    stack: ["C#",".NET","Windows","Rust","SMB","DLP"],
+    stack: ["C#",".NET","Rust","Angular","Electron","Windows","SMB","DLP"],
     summary: {ru: "Мониторинг рабочих станций и контроль доступа к файлам", en: "Workstation monitoring and file access controls"},
     task: {ru: "При разборе инцидента администратору важно восстановить хронологию активности рабочей станции и проверить обращения к защищённому файловому ресурсу.", en: "During an incident review, administrators need to reconstruct workstation activity and review access to protected file shares."},
     solution: {ru: "Разработал клиентскую службу Windows, сбор событий и серверный API. Для просмотра активности предусмотрена временная шкала. В отдельном модуле реализовал контроль массового чтения файлов.", en: "I built a Windows service, event collection and a server API. A timeline supports activity review. A separate module monitors high-volume file reads."},
     access: {ru: "Внутренний инструмент для администраторов организации.", en: "An internal tool for authorized system administrators."},
     video: true,
     modules: [
-      ["Обзор рабочих мест","Station overview","В архивной версии миниатюры рабочих столов собраны в сетку. Оператор может прокрутить список, открыть отдельное окно и вернуться к общему обзору.","In the archive version, desktops appear in a thumbnail grid. An operator can scroll through workstations, open a single view and return to the overview."],
+      ["Обзор рабочих мест","Station overview","В просмотрщике SpySee выбранные рабочие места отображаются сеткой. Можно прокрутить список, увеличить миниатюру, переключить монитор и вернуться к обзору. В демонстрации использованы тестовые станции и страницы из портфолио.","Selected workstations appear in a grid. The viewer supports scrolling, enlarging a thumbnail, switching displays and returning to the grid. The demo uses sample stations and public portfolio pages."],
       ["Рабочая станция","Workstation","Клиент регистрирует активность и сохраняет события в локальной очереди. При восстановлении связи накопленные записи передаются серверу.","A client records activity in a local queue and transfers pending events to the server when connectivity returns."],
       ["Временная шкала","Event timeline","История по времени помогает сопоставить действия пользователя, состояние рабочего места и события доступа к файлам. Просмотр предназначен для уполномоченных сотрудников.","A chronological view helps authorized staff correlate user activity, workstation status and file access events."],
       ["Защита данных","Data protection","Клиент отслеживает нетипичный объём чтения файлов на защищённом ресурсе. При срабатывании правила формируется событие и ограничивается доступ к этому ресурсу.","The client watches for unusual read volumes on a protected file share. A matching rule records an event and limits access to that resource."],
       ["Развёртывание","Distribution","Установщик и механизм обновления упрощают сопровождение парка Windows-компьютеров. API принимает телеметрию и обслуживает обновления клиента.","An installer and update mechanism support a fleet of Windows computers. The API receives telemetry and distributes client updates."]
     ],
-    duration: 18,
-    archive: true,
-    recording: {ru: "Архивная запись с обезличиванием", en: "Redacted archive footage"}
-  },
-  {
-    slug: "foran",
-    title: {ru: "FORAN Model Viewer", en: "FORAN Model Viewer"},
-    group: "engineering",
-    stack: ["Rust","Bevy","WGSL","Oracle","Excel","Zstandard"],
-    summary: {ru: "Просмотр судовой 3D-модели и выпуск спецификаций", en: "Ship model viewer and specification export"},
-    task: {ru: "Инженеру нужен доступ к нужной зоне судна без загрузки всей модели. Для заказа материалов геометрию нужно сопоставить с данными деталей и трубопроводов.", en: "An engineer needs to inspect a particular zone without loading the entire vessel and reconcile geometry with part and piping records for procurement."},
-    solution: {ru: "Разработал сервер подготовки геометрии, нативный просмотрщик и инструменты выгрузки спецификаций из FORAN. Клиент запрашивает фрагменты модели и отображает их на видеокарте.", en: "I built a geometry preparation service, a native viewer and specification export tools for FORAN. The client requests model chunks and renders them on the GPU."},
-    access: {ru: "Внутренний инструмент конструкторского бюро. Просмотрщик устанавливается на рабочую станцию, а отчёты передаются в Excel.", en: "An internal design office tool with a workstation viewer and Excel reports."},
-    modules: [
-      ["Подготовка геометрии","Geometry preparation","Сервер разделяет модель на фрагменты и сжимает сетки. Пользователь выбирает блок, зону или систему, после чего клиент загружает только относящиеся к выборке данные.","The server partitions and compresses mesh data. A user selects a block, zone or system and the client requests only matching geometry."],
-      ["Просмотр и сечения","Inspection and clipping","При выборе детали клиент подсвечивает контур и фокусирует камеру. Плоскость сечения обрабатывается шейдером и позволяет рассмотреть внутренние элементы корпуса.","Selecting a part highlights its outline and focuses the camera. Shader-based clipping exposes internal hull components."],
-      ["Выпуск отчётов","Reports","Отдельные инструменты извлекают из Oracle данные корпусных деталей, труб и помещений. Структурированные выгрузки в Excel используют для сверки спецификаций и подготовки заказа материалов.","Companion tools read hull, piping and room data from Oracle. Excel exports support specification checks and material purchasing."]
-    ],
-    video: true,
-    duration: 15,
-    recording: {ru: "Кадры из просмотрщика", en: "Viewer screenshots"}
+    duration: 16,
+    recording: {ru: "Демонстрация по исходному интерфейсу с тестовыми экранами", en: "Original interface layout with sample screens"}
   },
   {
     slug: "charoit-design",
@@ -241,7 +206,7 @@ export const projects: Project[] = [
       ["Услуги и публикации","Services and publishing","Возможности бюро собраны по этапам проектирования и строительства. Редактор новостей позволяет сотрудникам готовить материалы и загружать изображения без изменения кода.","Services follow the design and construction stages. A news editor lets staff prepare stories and upload media independently."],
       ["Поисковая оптимизация","Technical SEO","Сервер отдаёт страницы с заголовками и описаниями. Канонические ссылки, структурированные данные и карта сайта связывают проекты, услуги и новости с постоянными адресами.","The server returns pages with titles and descriptions. Canonical links, structured data and a sitemap give projects, services and news stable addresses."]
     ],
-    duration: 10
+    duration: 14
   },
   {
     slug: "charoit",
@@ -384,7 +349,6 @@ export const projects: Project[] = [
       ["Модели и поиск","Models and search","TypeScript-клиент подключается к совместимому с OpenAI API и проверяет формат ответа. Утилита на Go собирает XML-карту сайта и исключает повторяющиеся адреса.","A TypeScript client validates replies from an OpenAI-compatible API. A Go utility builds XML sitemaps and removes duplicate URLs."],
       ["Интерфейсы и чертежи","Interfaces and drawings","Angular-плеер воспроизводит локальные файлы без загрузки на сервер. Утилита C# читает отрезки из DXF и считает длину по слоям чертежа.","An Angular player reviews local files without uploading them. A C# utility reads DXF lines and totals lengths by layer."]
     ],
-    video: true,
-    duration: 17
+    cover: "starters"
   }
 ];

@@ -12,6 +12,15 @@
   <base href="/cv/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f8f5">
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem('cv-theme'); } catch {}
+      const dark = theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      if (dark) document.querySelector('meta[name=theme-color]').content = '#141618';
+    })();
+  </script>
   <meta name="description" content="Богдан Исаев. ERP, CRM, B2B-порталы, инженерные приложения и IT-инфраструктура для бизнеса под ключ. Проекты и резюме.">
   <meta property="og:title" content="Богдан Исаев | Проекты и резюме">
   <meta property="og:image" content="https://redwick.ru/cv/media/preview.jpg">

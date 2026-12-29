@@ -49,16 +49,20 @@
         <a [routerLink]="[]" fragment="modules" queryParamsHandling="preserve">{{l.t('Возможности','Features')}} ({{p.modules.length}}) ↓</a>
         @if (p.video) {<a [routerLink]="[]" fragment="demo" queryParamsHandling="preserve" (click)="playDemo()">▶ {{l.t('Смотреть видео','Watch video')}}</a>}
       </div>
+      @if (p.video) {
       <section class="demo" id="demo">
         <video #demoVideo controls playsinline muted preload="none" [attr.aria-label]="p.title[l.lang] + l.t(' / демонстрация',' demo')" [poster]="'media/'+p.slug+'-screen.webp'" [src]="'media/'+p.slug+'.mp4'"></video>
         <div class="kicker"><b></b>{{videoLabel(p)}} / 0:{{p.duration}}</div>
       </section>
+      } @else {
+        <div class="cover illustration"><img [src]="art(p)" fetchpriority="high" [alt]="p.title[l.lang]"></div>
+      }
       <div class="overview">
         <aside>
           <div class="kicker">{{l.t('Технологии','Technologies')}}</div>
           <div class="tags">@for (s of p.stack; track s) {<span>{{s}}</span>}</div>
           @if(p.url) {
-            <a class="btn black" [href]="p.url" target="_blank" rel="noopener">{{l.t('Открыть сайт','Visit website')}} <svg><use href="#arrow"/></svg></a>
+            <a class="btn black" [href]="p.url" target="_blank" rel="noopener">{{p.slug==='starters' ? 'GitHub' : l.t('Открыть сайт','Visit website')}} <svg><use href="#arrow"/></svg></a>
           }
         </aside>
         <div class="body">
@@ -101,24 +105,21 @@
         </div>
       </div>
       <div class="portrait">
-        <div class="disc"></div>
-        <svg class="lines" viewBox="0 0 640 555" aria-hidden="true">
-          <g class="orbit">
-            <circle cx="322" cy="320" r="318" stroke="#adafab" fill="none" stroke-dasharray="144 69 14 92"/>
-            <circle cx="4" cy="320" r="8" fill="#ff5325"/><circle cx="322" cy="2" r="7" fill="#171816"/>
+        <svg class="blueprint" viewBox="0 0 560 520" fill="none" aria-hidden="true">
+          <g stroke="currentColor" opacity=".44">
+            <path d="M5 88H555M5 432H555M88 8V512M472 8V512" stroke-dasharray="3 7"/>
+            <path d="M72 88h32M88 72v32M456 88h32M472 72v32M72 432h32M88 416v32M456 432h32M472 416v32"/>
+            <circle cx="280" cy="260" r="214" stroke-dasharray="2 8"/>
+            <path d="M128 412L432 108M128 108L432 412"/>
           </g>
-          <g class="orbit reverse">
-            <circle cx="322" cy="35" r="11" fill="#ff5325"/><circle cx="607" cy="320" r="8" fill="#171816"/>
+          <g class="track">
+            <path d="M280 23a237 237 0 0 1 237 237M43 260a237 237 0 0 0 237 237" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="517" cy="260" r="6" fill="var(--accent)"/><circle cx="43" cy="260" r="6" fill="var(--accent)"/>
           </g>
-          <circle cx="322" cy="320" r="285" fill="none" stroke="currentColor" stroke-dasharray="2 7"/>
-          <path d="M66 107h22m-11-11v22m483-43h22m-11-11v22M9 435h22m-11-11v22m558-68h22m-11-11v22" stroke="currentColor" stroke-width="1.25"/>
         </svg>
-        <svg class="face" viewBox="38 119 537 455" role="img" [attr.aria-label]="l.t('Богдан Исаев','Bogdan Isaev')">
-          <defs><clipPath id="silhouette">
-            <path d="M92 574L84 540L94 478Q101 467 107 448L134 418Q146 398 163 398L194 390L242 378Q224 356 226 325Q210 318 209 271Q209 263 217 264L217 241L214 226L211 224L214 224L210 216L212 214Q211 196 224 187L235 180L246 176L244 174L251 173Q264 160 288 157L279 157L300 153L296 150L310 155Q324 158 348 172L357 176Q376 190 389 216L386 213L391 229L389 224L391 244L383 282Q396 280 380 318Q372 340 364 339L352 371Q365 375 382 384Q397 385 407 395L429 407Q443 406 447 416Q455 418 458 428Q469 428 477 445Q485 445 501 471L518 489L522 496L576 551L597 578Z"/>
-          </clipPath></defs>
-          <image href="photo.jpg" x="0" y="0" width="709" height="945" clip-path="url(#silhouette)"/>
-        </svg>
+        <div class="photo-frame">
+          <img class="face" src="photo.jpg" width="709" height="945" fetchpriority="high" [alt]="l.t('Богдан Исаев','Bogdan Isaev')">
+        </div>
         <div class="code" aria-hidden="true">&lt;/&gt;</div>
       </div>
     </div>
@@ -145,14 +146,16 @@
           @for(p of collection.items; track p.slug) {
             <article class="tile">
               <a class="card" [routerLink]="['/projects',p.slug]" queryParamsHandling="preserve">
-                <div class="art"><img loading="lazy" [src]="art(p)" alt=""><span class="mono">{{groups[p.group][l.lang]}}</span></div>
+                <div class="art" [class.mobile-shot]="p.slug==='fest'"><img loading="lazy" [src]="art(p)" alt=""><span class="mono">{{groups[p.group][l.lang]}}</span></div>
                 <h3>{{p.title[l.lang]}} <svg><use href="#arrow"/></svg></h3>
                 <p>{{p.summary[l.lang]}}</p>
               </a>
+              @if (p.video) {
               <button type="button" class="play" (click)="openFilm(p, cinema, screen)" aria-haspopup="dialog" [attr.aria-label]="l.t('Смотреть видео','Watch video')+' / '+p.title[l.lang]">
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12l10-6Z" fill="currentColor"/></svg>
                 {{l.t('Видео','Video')}} <span>0:{{p.duration}}</span>
               </button>
+              }
             </article>
           }
         </div>

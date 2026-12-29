@@ -30,6 +30,7 @@ export class PortfolioComponent {
   selection = inject(ProjectSelection);
   get filter() { return this.selection.filter; }
   projects = projects;
+  private films = projects.filter(project => project.video);
   featured = projects.slice(0,4);
   services = services;
   skills = skills;
@@ -64,8 +65,8 @@ export class PortfolioComponent {
     player.play().catch(() => undefined);
   }
   stepFilm(delta: number, dialog: HTMLDialogElement, player: HTMLVideoElement) {
-    const index = projects.indexOf(this.playing!);
-    this.openFilm(projects[(index + delta + projects.length) % projects.length], dialog, player);
+    const index = this.films.indexOf(this.playing!);
+    this.openFilm(this.films[(index + delta + this.films.length) % this.films.length], dialog, player);
   }
   closeFilm(player: HTMLVideoElement) {
     player.pause();
@@ -79,7 +80,9 @@ export class PortfolioComponent {
   choose(value: keyof typeof groups | '') {
     this.selection.filter = value;
   }
-  art(p: Project) { return 'media/' + (p.cover || p.slug+'-screen') + '.webp'; }
+  art(p: Project) {
+    return p.video ? 'media/' + (p.cover || p.slug + '-screen') + '.webp' : 'media/' + p.cover + '.svg';
+  }
   num(n: number) { return String(n + 1).padStart(2, '0'); }
 
   constructor() {
