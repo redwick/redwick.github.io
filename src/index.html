@@ -1,13 +1,30 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="utf-8">
-  <title>Isaev Bogdan | Исаев Богдан</title>
+  <title>Богдан Исаев | Lead / Senior Full-stack Developer</title>
+  <script>
+    if (location.hostname === 'redwick.github.io') {
+      const path = location.pathname.replace(/^\/(cv\/)?/, '').replace(/^index\.html$/, '');
+      location.replace('https://redwick.ru/cv/' + path + location.search + location.hash);
+    }
+  </script>
   <base href="/cv/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <meta name="theme-color" content="#f8f8f5">
+  <meta name="description" content="Богдан Исаев. ERP, CRM, B2B-порталы, инженерные приложения и IT-инфраструктура для бизнеса под ключ. Проекты и резюме.">
+  <meta property="og:title" content="Богдан Исаев | Проекты и резюме">
+  <meta property="og:image" content="https://redwick.ru/cv/media/preview.jpg">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://redwick.ru/cv/">
+  <link rel="alternate" hreflang="ru" href="https://redwick.ru/cv/">
+  <link rel="alternate" hreflang="en" href="https://redwick.ru/cv/?lang=en">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Person","name":"Богдан Исаев","alternateName":"Bogdan Isaev","jobTitle":"Lead / Senior Full-stack Developer","url":"https://redwick.ru/cv/","sameAs":["https://github.com/redwick"],"knowsAbout":["CAD","ERP","AI","Technical SEO","IT infrastructure"]}
+  </script>
+  <link rel="icon" href="bi.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 </head>
-<body>
-  <app-root></app-root>
-</body>
+<body><app-root></app-root></body>
 </html>

@@ -1,94 +1,44 @@
-<div #homePage class="vh-100 w-100 home">
-  <div class="backdrop"></div>
-  <ngx-particles [options]="particlesOptions"></ngx-particles>
-
-  <div class="position-absolute top-50 start-50 translate-middle z-2 d-flex flex-column align-items-center gap-4 w-100">
-
-    <div class="user-select-none d-flex flex-wrap flex-md-nowrap gap-4 justify-content-center w-100 mt-5 mt-md-0">
-
-      <div class="center-info picture d-flex justify-content-center align-items-center">
-        <div class="p-3">
-          <img class="profile-picture rounded-4" src="/cv/photo.jpg" />
-        </div>
-      </div>
-
-      <div #centerTextDiv class="center-info d-flex justify-content-center align-items-center">
-        <div class="my-2 p-3 p-md-4">
-          <div class="text-center opacity-50">Full Stack Developer</div>
-          <div class="d-flex justify-content-center text-typing">
-            <div class="text-center text-header">{{centerText}}</div>
-            <div class="d-flex justify-content-center align-items-center ms-2 mt-2">
-              <div class="blinking-stick" [ngStyle]="blinkStick"></div>
-            </div>
-          </div>
-          <div class="mt-3 text-center">
-            @if (l.lang == 'ru'){
-              {{aboutMe}}
-            } @else{
-              {{aboutMeEng}}
-            }
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <div (click)="openResume()" class="center-info resume-block d-flex justify-content-center align-items-center text-decoration-none cursor-pointer">
-      <div class="p-2 p-md-3 d-flex align-items-center gap-3">
-        <i class="bi bi-file-earmark-arrow-down-fill text-header"></i>
-        <div class="text-nowrap">{{l.tr('Скачать резюме')}}</div>
-      </div>
-    </div>
-
-  </div>
-</div>
-<div class="menu d-flex align-items-center w-100 z-3" [ngStyle]="fixedMenu()">
-  <div class="container d-flex align-items-center">
-    <div class="flex-grow-1 d-flex justify-content-start align-items-center text-nowrap" [pauseParticles]="engine">
-      <div class="personal user-select-none px-3" [ngStyle]="fixedMenuNoBackground()">
-        @if (l.lang == 'ru'){
-          {{personal}}
-        } @else{
-          {{personalEng}}
-        }
-      </div>
-    </div>
-    <div class="d-flex align-items-center me-4 lang-switcher">
-      <div role="button" (click)="l.setLanguage('ru')" class="lang-item" [class.active]="l.lang == 'ru'">RU</div>
-      <div class="mx-2 separator"></div>
-      <div role="button" (click)="l.setLanguage('en')" class="lang-item" [class.active]="l.lang == 'en'">EN</div>
-    </div>
-    <div class="d-none d-lg-flex flex-nowrap"></div>
-    <div (click)="mobileMenu = true" role="button" [pauseParticles]="engine" class="d-lg-none toggle-button button d-flex justify-content-center align-items-center">
-      <i class="h1 bi bi-list pt-2"></i>
-    </div>
-    <div class="d-none d-lg-flex flex-nowrap" [pauseParticles]="engine">
-      <div (click)="homePage.scrollIntoView()" role="button" class="mx-2 w-25 button px-3 d-flex justify-content-center align-items-center text-nowrap">{{l.tr('Обо мне')}}</div>
-      <div (click)="skillsPage.scrollIntoView()" role="button" class="mx-2 w-25 button px-3 d-flex justify-content-center align-items-center text-nowrap">{{l.tr('Навыки')}}</div>
-      <div (click)="portfolioPage.scrollIntoView()" role="button" class="mx-2 w-25 button px-3 d-flex justify-content-center align-items-center text-nowrap">{{l.tr('Портфолио')}}</div>
-      <div (click)="contactsPage.scrollIntoView()" role="button" class="mx-2 w-25 button px-3 d-flex justify-content-center align-items-center text-nowrap">{{l.tr('Контакты')}}</div>
-    </div>
-    <div class="mobile-menu p-2" [ngStyle]="getMobileMenu()">
-      <div class="d-flex justify-content-end w-100">
-        <div role="button" class="toggle-button button d-flex justify-content-center align-items-center" (click)="mobileMenu = false">
-          <i class="h1 bi bi-x-lg pt-2"></i>
-        </div>
-      </div>
-      <div (click)="homePage.scrollIntoView(); mobileMenu = false" role="button" class="mx-2 my-2 button px-3 d-flex justify-content-center align-items-center text-nowrap">{{l.tr('Обо мне')}}</div>
-      <div (click)="skillsPage.scrollIntoView(); mobileMenu = false" role="button" class="mx-2 my-2 button px-3 d-flex justify-content-center align-items-center text-nowrap">{{l.tr('Навыки')}}</div>
-      <div (click)="portfolioPage.scrollIntoView(); mobileMenu = false" role="button" class="mx-2 my-2 button px-3 d-flex justify-content-center align-items-center text-nowrap">{{l.tr('Портфолио')}}</div>
-      <div (click)="contactsPage.scrollIntoView(); mobileMenu = false" role="button" class="mx-2 my-2 mb-3 button px-3 d-flex justify-content-center align-items-center text-nowrap">{{l.tr('Контакты')}}</div>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v15m-6-6 6 6 6-6M3 16v5h18v-5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="mark" viewBox="0 0 54 36"><path fill="currentColor" fill-rule="evenodd" d="M10 1h18C42 1 39 15 31 17c10 3 4 18-8 18H0zm7 7-2 6h9c4 0 6-6 1-6zm-4 13-2 7h10c5 0 7-7 1-7zM44 1h9L43 35h-9z"/></symbol>
+</svg>
+<a class="skip" href="#content" (click)="$event.preventDefault(); main.focus()">{{l.t('К содержанию','Skip to content')}}</a>
+<header (mouseleave)="closeMenu()">
+  <div class="wrap bar">
+    <a class="brand" routerLink="/" queryParamsHandling="preserve" fragment="top" (click)="closeMenu()" aria-label="Bogdan Isaev">
+      <svg><use href="#mark"/></svg><i></i>
+    </a>
+    <nav id="nav" [class.open]="menu" [attr.aria-label]="l.t('Навигация','Navigation')" (click)="closeMenu()">
+      <a routerLink="/" queryParamsHandling="preserve" fragment="projects">{{l.t('Проекты','Projects')}}</a>
+      <a routerLink="/" queryParamsHandling="preserve" fragment="technology">AI / SEO</a>
+      <a routerLink="/it" queryParamsHandling="preserve">{{l.t('IT под ключ','IT services')}}</a>
+      <a routerLink="/" queryParamsHandling="preserve" fragment="experience">{{l.t('Опыт','Experience')}}</a>
+      <a routerLink="/" queryParamsHandling="preserve" fragment="skills">{{l.t('Навыки','Skills')}}</a>
+      <a class="mobile" [routerLink]="router.url.split('?')[0].split('#')[0]" queryParamsHandling="preserve" fragment="contact">{{l.t('Контакты','Contact')}}</a>
+    </nav>
+    <div class="actions">
+      <button class="language mono" [attr.aria-label]="l.t('Switch to English','Переключить на русский')" (click)="changeLanguage()">
+        <span [class.active]="!l.en">RU</span> / <span [class.active]="l.en">EN</span>
+      </button>
+      <a class="btn small black" [routerLink]="router.url.split('?')[0].split('#')[0]" fragment="contact" queryParamsHandling="preserve" (click)="closeMenu()">{{l.t('Связаться','Get in touch')}} <svg><use href="#arrow"/></svg></a>
+      <button class="burger mobile" (click)="menu=!menu" [class.cross]="menu" [attr.aria-expanded]="menu" aria-controls="nav" [attr.aria-label]="l.t('Меню','Menu')"><i></i><i></i></button>
     </div>
   </div>
-</div>
-<div #skillsPage>
-  <app-skills [skills]="skills" [startAnimation]="progressEnter"></app-skills>
-</div>
-<app-marquee></app-marquee>
-<div #portfolioPage>
-  <app-portfolio></app-portfolio>
-</div>
-<app-stats></app-stats>
-<div #contactsPage>
-  <app-contacts></app-contacts>
-</div>
+</header>
+<main id="content" #main tabindex="-1" (click)="closeMenu()"><router-outlet /></main>
+<footer id="contact">
+  <div class="wrap">
+    <div class="kicker"><b></b>{{l.t('Контакты','Contact')}}</div>
+    <a class="mail" href="mailto:redwickel@gmail.com">redwickel&#64;gmail.com <svg><use href="#arrow"/></svg></a>
+    <div class="social">
+      <a href="tel:+79216118165">+7 921 611 81 65</a>
+      <a href="https://t.me/redwickel" target="_blank" rel="noopener">Telegram <svg><use href="#arrow"/></svg></a>
+      <a href="https://github.com/redwick" target="_blank" rel="noopener">GitHub <svg><use href="#arrow"/></svg></a>
+      <a href="Isaev_Bogdan.vcf" download>vCard <svg><use href="#down"/></svg></a>
+      <a [href]="l.cv+'.pdf'" download>{{l.t('Резюме','Résumé')}} PDF <svg><use href="#down"/></svg></a>
+      <a [href]="l.cv+'.docx'" download>DOCX <svg><use href="#down"/></svg></a>
+    </div>
+    <div class="base mono"><span>© {{year}} {{l.t('Богдан Исаев','Bogdan Isaev')}}</span><span>{{l.t('Санкт-Петербург, Россия','Saint Petersburg, Russia')}}</span><button (click)="top()">{{l.t('Наверх','Back to top')}} ↑</button></div>
+  </div>
+</footer>

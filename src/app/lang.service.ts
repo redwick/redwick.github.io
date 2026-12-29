@@ -1,68 +1,22 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
+import type { Language } from './projects';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class LangService {
-
-  lang = '';
-  private readonly LANG_KEY = 'lang';
-
+  private readonly current = signal<Language>('ru');
+  get lang() { return this.current(); }
+  get en() { return this.lang === 'en'; }
+  get cv() { return this.en ? 'Isaev_Bogdan' : 'Исаев_Богдан'; }
+  t(ru: string, en: string) { return this.en ? en : ru; }
   constructor() {
-    let savedLang = localStorage.getItem(this.LANG_KEY);
-    if (savedLang) {
-      this.lang = savedLang;
-    } else {
-      const browserLang = navigator.language.toLowerCase();
-      this.lang = browserLang.startsWith('ru') ? 'ru' : 'en';
-    }
+    const param = new URLSearchParams(location.search).get('lang');
+    let cached: string | null = null;
+    try { cached = localStorage.getItem('lang'); } catch { /* Storage is optional. */ }
+    this.set(param ?? cached ?? 'ru');
   }
-  setLanguage(newLang: 'ru' | 'en') {
-    this.lang = newLang;
-    localStorage.setItem(this.LANG_KEY, newLang);
-  }
-  tr(input: string){
-    if (this.lang == 'ru'){
-      return input;
-    }
-    else{
-      switch (input){
-        case 'Обо мне': return 'About Me';
-        case 'Навыки': return 'Skills';
-        case 'Портфолио': return 'Portfolio';
-        case 'Контакты': return 'Contacts';
-
-        case 'Мои навыки': return 'My Skills';
-        case 'Мои контакты': return 'Get in Touch';
-        case 'Скачать резюме': return 'Download CV';
-        case 'Город': return 'Location';
-        case 'Телефон': return 'Phone';
-        case 'Базовые': return 'Basic';
-        case 'Другие': return 'Other';
-
-        case 'НЕТ ВИДЕО': return 'NO VIDEO';
-        case 'ОПИСАНИЕ': return 'DESCRIPTION';
-
-        case 'Организации':
-          return 'Companies';
-
-        case 'Сотрудничество с организациями в разработке за 3 года':
-          return 'Collaborations with organizations over the past 3 years';
-
-        case 'Репозитории':
-          return 'Repositories';
-
-        case 'Количество репозиториев с моим участием':
-          return 'Total number of repositories I have contributed to';
-
-        case 'Коммиты':
-          return 'Commits';
-
-        case 'Количество коммитов по всем репозиториям за 2025 год':
-          return 'Total commits across all repositories in 2025';
-
-        default: return input;
-      }
-    }
+  set(value: string) {
+    this.current.set(value === 'en' ? 'en' : 'ru');
+    document.documentElement.lang = this.lang;
+    try { localStorage.setItem('lang', this.lang); } catch { /* Private browsing. */ }
   }
 }

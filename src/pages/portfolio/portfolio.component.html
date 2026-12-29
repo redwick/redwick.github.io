@@ -1,55 +1,251 @@
-<div class="page d-flex">
-  <div class="backdrop z-1"></div>
-  <div class="flex-wrap z-2 container">
-    <div>
-      <div class="d-flex justify-content-center">
-        <i class="bi bi-pc-display bar-icon"></i>
-      </div>
-      <div class="d-flex justify-content-center">
-        <div class="bar"></div>
-      </div>
-      <div class="w-100 text-center text-white text-header user-select-none">
-        {{l.tr('Портфолио')}}
-      </div>
+<div id="top"></div>
+@if (it) {
+  <section class="service-lead">
+    <img src="media/infrastructure.webp" fetchpriority="high" [alt]="l.t('Серверная стойка и сетевой коммутатор','Server rack and network switch')">
+    <div class="wrap">
+      <a routerLink="/" queryParamsHandling="preserve" class="back">← {{l.t('На главную','Home')}}</a>
+      <h1>{{l.t('IT-инфраструктура для бизнеса','End-to-end IT')}} <em>{{l.t('под ключ','for business')}}</em></h1>
+      <p>{{l.t('Запускаем IT с нуля или берём на обслуживание действующую компанию. От закупки оборудования и настройки Wi-Fi до разработки ERP и CRM.','We set up IT for new businesses and support established companies, from hardware procurement and Wi-Fi to custom ERP and CRM systems.')}}</p>
+      <a class="btn orange" href="mailto:redwickel@gmail.com?subject=IT">{{l.t('Обсудить задачу','Discuss a project')}} <svg><use href="#arrow"/></svg></a>
     </div>
-    <div class="mt-4 d-flex gap-4 justify-content-center flex-wrap row container">
-      @for (project of projects; track project) {
-        <div class="project p-2 col-md-3 d-flex flex-column">
-          <div class="mt-2 header d-flex justify-content-center user-select-none">
-            {{ project.title }}
-          </div>
-          <div class="d-flex h-100 flex-column justify-content-center">
-            <div class="d-flex h-100 justify-content-center">
-              @if (project.video){
-                <video #player [src]="project.video" [controls]="project.controls" height="100%" width="100%" (mouseenter)="startPlay(player, project)" (mouseleave)="stopPlay(player, project)" loop [muted]="true"></video>
-              }
-              @else{
-                {{l.tr('НЕТ ВИДЕО')}}
-              }
-            </div>
-            <div class="d-flex h-100 justify-content-center align-items-center">
-              @if (project.details){
-                <div class="flex-column description">
-                  <div class="text-center mt-2">
-                    @if (l.lang == 'ru') {
-                      {{project.details}}
-                    } @else {
-                      {{project.detailsEng}}
-                    }
-                  </div>
-                  <div class="text-center my-2"><i class="bi h4 bi-cpu"></i></div>
-                  <div class="text-center">
-                    <div class="ms-2">{{project.technologies}}</div>
-                  </div>
-                </div>
-              }
-              @else{
-                {{l.tr('ОПИСАНИЕ')}}
-              }
-            </div>
-          </div>
+  </section>
+  <div class="wrap">
+    <section class="section split">
+      <div><div class="kicker"><b></b>{{l.t('Формат работы','How we work')}}</div>
+        <h2>{{l.t('От офиса до производства','From office to factory floor')}}</h2>
+      </div>
+      <div class="formats">
+        <h3>{{l.t('Новая компания или филиал','A new company or branch')}}</h3>
+        <p>{{l.t('Планируем запуск к открытию. Пока идёт поставка серверов, готовим сеть, учётные записи и рабочие места. Перед стартом проверяем, что сотрудник может войти в систему, открыть нужные файлы и работать с коллегами.','We plan around your opening date. While servers are in transit, we prepare the network, accounts and workstations. Before launch, we test sign-in, file access and collaboration.')}}</p>
+        <h3>{{l.t('Действующий бизнес','An existing business')}}</h3>
+        <p>{{l.t('Проводим инвентаризацию, проверяем резервные копии и разбираем обращения сотрудников. Согласуем очередность изменений и окна обслуживания. Можно передать нам всё IT или отдельные системы.','We inventory equipment, check backups and review staff requests. Together we prioritize changes and agree on maintenance windows. We can manage the full IT operation or selected systems.')}}</p>
+        <h3>{{l.t('Сервисы на своих серверах','Self-hosted services')}}</h3>
+        <p>{{l.t('Используем решения с открытым исходным кодом, когда они подходят под задачу. Интегрируем их с уже купленными лицензиями и программами компании. Данные и права администратора остаются у бизнеса.','We use open-source tools where they fit and integrate them with your existing software and licenses. Your company retains control of its data and administrator accounts.')}}</p>
+      </div>
+    </section>
+    <section class="section scope">
+      <h2>{{l.t('Что входит в работу','Scope of work')}}</h2>
+      <div class="scope-grid">
+        @for (s of services; track s[0]; let i = $index) {
+          <article><span class="mono">{{num(i)}}</span><h3>{{l.t(s[0],s[1])}}</h3><p>{{l.t(s[2],s[3])}}</p></article>
+        }
+      </div>
+    </section>
+    <section class="section">
+      <h2>{{l.t('Системы для бизнеса','Business applications')}}</h2>
+      @for (p of featured.slice(0,3); track p.slug) {
+        <a class="row" [routerLink]="['/projects',p.slug]" queryParamsHandling="preserve"><strong>{{p.title[l.lang]}}</strong><span>{{p.summary[l.lang]}}</span><svg><use href="#arrow"/></svg></a>
+      }
+    </section>
+  </div>
+} @else if (project) {
+  @for (p of [project]; track p.slug) {
+    <article class="wrap detail">
+      <a class="back" routerLink="/" fragment="projects" queryParamsHandling="preserve">← {{l.t('Все проекты','All projects')}}</a>
+      <div class="kicker"><b></b>{{groups[p.group][l.lang]}}</div>
+      <h1>{{p.title[l.lang]}}<em>.</em></h1>
+      <p class="lead">{{p.summary[l.lang]}}</p>
+      <div class="jumps">
+        <a [routerLink]="[]" fragment="modules" queryParamsHandling="preserve">{{l.t('Возможности','Features')}} ({{p.modules.length}}) ↓</a>
+        @if (p.video) {<a [routerLink]="[]" fragment="demo" queryParamsHandling="preserve" (click)="playDemo()">▶ {{l.t('Смотреть видео','Watch video')}}</a>}
+      </div>
+      @if (p.cover || p.video) {
+        <div class="cover" [class.tall]="p.slug==='fest'">
+          <img [src]="art(p)" fetchpriority="high" alt="">
         </div>
       }
+      <div class="overview">
+        <aside>
+          <div class="kicker">{{l.t('Технологии','Technologies')}}</div>
+          <div class="tags">@for (s of p.stack; track s) {<span>{{s}}</span>}</div>
+          @if(p.url) {
+            <a class="btn black" [href]="p.url" target="_blank" rel="noopener">{{l.t('Открыть сайт','Visit website')}} <svg><use href="#arrow"/></svg></a>
+          }
+        </aside>
+        <div class="body">
+          <h3>{{l.t('Задача','Challenge')}}</h3><p>{{p.task[l.lang]}}</p>
+          <h3>{{l.t('Реализация','Implementation')}}</h3><p>{{p.solution[l.lang]}}</p>
+          <h3>{{l.t('Как используется','How it is used')}}</h3><p>{{p.access[l.lang]}}</p>
+        </div>
+      </div>
+      @if(p.flow) {
+        <section class="steps">
+          @for(step of p.flow; track step[0];let i=$index) {
+            <div><span class="mono">{{num(i)}} / 03</span><h3>{{l.t(step[0],step[2])}}</h3><p>{{l.t(step[1],step[3])}}</p></div>
+          }
+        </section>
+      }
+      <section id="modules">
+        <h2>{{l.t('Как это работает','How it works')}}</h2>
+        <div class="modules">
+          @for(m of p.modules;track m[0];let i=$index) {
+            <article><span class="mono">{{num(i)}}</span><h3>{{l.t(m[0],m[1])}}</h3><p>{{l.t(m[2],m[3])}}</p></article>
+          }
+        </div>
+      </section>
+      @if (p.video) {
+        <section class="demo" id="demo">
+          <div class="kicker"><b></b>{{p.diagram ? l.t('Анимированная схема','Animated diagram') : p.archive ? l.t('Архивная запись','Archive footage') : l.t('Интерфейс','Interface')}} / 00:10</div>
+          <video #demoVideo controls playsinline muted preload="none" [attr.aria-label]="p.title[l.lang] + l.t(' / демонстрация',' demo')" [poster]="'media/'+p.slug+'-screen.webp'" [src]="'media/'+p.slug+'.mp4'"></video>
+        </section>
+      }
+      <a class="next" [routerLink]="['/projects', next.slug]" queryParamsHandling="preserve">
+        <span class="kicker">{{l.t('Следующий проект','Next project')}}</span><h2>{{next.title[l.lang]}} <svg><use href="#arrow"/></svg></h2>
+      </a>
+    </article>
+  }
+} @else {
+  <section class="hero">
+    <div class="wrap intro">
+      <div class="copy">
+        <div class="kicker"><b></b>{{l.t('Санкт-Петербург, Россия','Saint Petersburg, Russia')}}</div>
+        <h1>{{l.t('Богдан','Bogdan')}}<br>{{l.t('Исаев','Isaev')}}<em>.</em></h1>
+        <h2>Lead / Senior Full-stack Developer</h2>
+        <p class="specialty">{{l.t('Инженерные системы, нейросети и техническое SEO','Engineering software, applied AI and technical SEO')}}</p>
+        <div class="cta">
+          <a class="btn black" routerLink="/" fragment="projects" queryParamsHandling="preserve">{{l.t('Мои проекты','View projects')}} <svg class="diagonal"><use href="#arrow"/></svg></a>
+          <a class="btn outline" [href]="l.cv+'.pdf'" download><svg><use href="#down"/></svg>{{l.t('Резюме','Résumé')}}<small>PDF</small></a>
+        </div>
+      </div>
+      <div class="portrait">
+        <div class="disc"></div>
+        <svg class="lines" viewBox="0 0 640 555" aria-hidden="true">
+          <g class="orbit">
+            <circle cx="322" cy="320" r="318" stroke="#adafab" fill="none" stroke-dasharray="144 69 14 92"/>
+            <circle cx="4" cy="320" r="8" fill="#ff5325"/><circle cx="322" cy="2" r="7" fill="#171816"/>
+          </g>
+          <g class="orbit reverse">
+            <circle cx="322" cy="35" r="11" fill="#ff5325"/><circle cx="607" cy="320" r="8" fill="#171816"/>
+          </g>
+          <circle cx="322" cy="320" r="285" fill="none" stroke="currentColor" stroke-dasharray="2 7"/>
+          <path d="M66 107h22m-11-11v22m483-43h22m-11-11v22M9 435h22m-11-11v22m558-68h22m-11-11v22" stroke="currentColor" stroke-width="1.25"/>
+        </svg>
+        <svg class="face" viewBox="38 119 537 455" role="img" [attr.aria-label]="l.t('Богдан Исаев','Bogdan Isaev')">
+          <defs><clipPath id="silhouette">
+            <path d="M92 574L84 540L94 478Q101 467 107 448L134 418Q146 398 163 398L194 390L242 378Q224 356 226 325Q210 318 209 271Q209 263 217 264L217 241L214 226L211 224L214 224L210 216L212 214Q211 196 224 187L235 180L246 176L244 174L251 173Q264 160 288 157L279 157L300 153L296 150L310 155Q324 158 348 172L357 176Q376 190 389 216L386 213L391 229L389 224L391 244L383 282Q396 280 380 318Q372 340 364 339L352 371Q365 375 382 384Q397 385 407 395L429 407Q443 406 447 416Q455 418 458 428Q469 428 477 445Q485 445 501 471L518 489L522 496L576 551L597 578Z"/>
+          </clipPath></defs>
+          <image href="photo.jpg" x="0" y="0" width="709" height="945" clip-path="url(#silhouette)"/>
+        </svg>
+        <div class="code" aria-hidden="true">&lt;/&gt;</div>
+      </div>
+    </div>
+  </section>
+  <div class="numbers">
+    <div class="wrap">
+      <div><strong>{{years}}<em>+</em></strong><span>{{l.t('лет в разработке','years in development')}}</span></div>
+      <div><strong>{{projects.length}}</strong><span>{{l.t('проектов в портфолио','portfolio projects')}}</span></div>
+      <div><strong>{{l.t('1 млн','1M')}}<em>+</em></strong><span>{{l.t('позиций в прайсах KVAD78','items in KVAD78 price lists')}}</span></div>
     </div>
   </div>
-</div>
+  <div class="wrap">
+    <section class="section projects" id="projects">
+      <div class="heading"><h2>{{l.t('Проекты','Projects')}}<sup>({{projects.length}})</sup></h2>
+        <div class="filters" [attr.aria-label]="l.t('Категории','Categories')" role="group">
+          <button [attr.aria-pressed]="!filter" (click)="choose('')">{{l.t('Все','All')}}</button>
+          @for (f of filters; track f) {
+            <button [attr.aria-pressed]="filter===f" (click)="choose(f)">{{groups[f][l.lang]}}</button>
+          }
+        </div>
+      </div>
+      @for (collection of collections; track collection.key) {
+        <div class="grid" [class.index]="collection.key==='more'" [attr.id]="collection.key">
+          @for(p of collection.items; track p.slug) {
+            <article class="tile">
+              <a class="card" [routerLink]="['/projects',p.slug]" queryParamsHandling="preserve">
+                <div class="art"><img loading="lazy" [src]="art(p)" alt=""><span class="mono">{{groups[p.group][l.lang]}}</span></div>
+                <h3>{{p.title[l.lang]}} <svg><use href="#arrow"/></svg></h3>
+                <p>{{p.summary[l.lang]}}</p>
+              </a>
+              @if(p.video) {
+                <a class="play" [routerLink]="['/projects',p.slug]" fragment="demo" queryParamsHandling="preserve" [attr.aria-label]="l.t('Смотреть видео','Watch video')+' / '+p.title[l.lang]">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12l10-6Z" fill="currentColor"/></svg> 0:10
+                </a>
+              }
+            </article>
+          }
+        </div>
+      }
+      @if (!filter) {
+        <button class="more" (click)="selection.expanded=!expanded" [attr.aria-expanded]="expanded">
+          {{expanded ? l.t('Свернуть список','Show fewer') : l.t('Ещё '+(visible.length-4)+' проектов','View '+(visible.length-4)+' more projects')}} <span>{{expanded?'−':'+'}}</span>
+        </button>
+      }
+    </section>
+    <section class="technology" id="technology">
+      <div class="kicker"><b></b>{{l.t('Технологии в продуктах','Technology in practice')}}</div>
+      <div class="grid">
+        <article>
+          <svg viewBox="0 0 330 96" aria-hidden="true">
+            <path d="M6 48H70L130 12H196L260 48H324M70 48L130 84H196L260 48M130 12L196 84M130 84L196 12M70 48H260"/>
+            @for(x of [70,130,196,260];track x){<circle [attr.cx]="x" cy="48" r="6"/>}
+            @for(x of [130,196];track x){<circle [attr.cx]="x" cy="12" r="6"/><circle [attr.cx]="x" cy="84" r="6"/>}
+          </svg>
+          <h3>{{l.t('Нейросети и ассистенты','AI and assistants')}}</h3>
+          <p>{{l.t('Подключаю модели через OpenAI API, OpenRouter и другие совместимые сервисы. В KVAD78 покупатель может сфотографировать упаковку или надиктовать запрос. Ассистент уточняет маркировку, а каталог возвращает цены и остатки.','I connect models through OpenAI API, OpenRouter and compatible services. KVAD78 customers can photograph a package or dictate a request. The assistant checks the part number, then the catalog returns prices and stock.')}}</p>
+          <p>{{l.t('В Djarviss нейросеть собирает сводки по почте. В ЧАРОИТ инженеры задают вопросы по судовым правилам и получают ответ со ссылками на документы.','In Djarviss, models summarize email threads. In Charoit, engineers ask questions about ship regulations and receive answers linked to source documents.')}}</p>
+          <div class="jumps">@for (id of ['kvad','djarviss','charoit'];track id;let i=$index) {
+            <a [routerLink]="['/projects',id]" fragment="modules" queryParamsHandling="preserve">{{['KVAD78','Djarviss','Charoit Tasks'][i]}} ↗</a>
+          }</div>
+        </article>
+        <article>
+          <svg viewBox="0 0 330 96" aria-hidden="true">
+            <path d="M6 48H75V14H160V82H75V48H260V14H160M160 82H260V48H324"/>
+            @for(x of [75,160,260];track x){<rect [attr.x]="x-7" y="7" width="14" height="14"/><rect [attr.x]="x-7" y="41" width="14" height="14"/><rect [attr.x]="x-7" y="75" width="14" height="14"/>}
+          </svg>
+          <h3>{{l.t('Техническое SEO','Technical SEO')}}</h3>
+          <p>{{l.t('Готовлю к индексации каталоги и многоязычные издания. Страница отдаёт готовый HTML с сервера. Для товаров и статей настраиваю микроразметку, для языковых версий указываю hreflang.','I prepare catalogs and multilingual publications for indexing. Pages ship from the server as complete HTML. I add structured data to products and articles and use hreflang to connect language editions.')}}</p>
+          <p>{{l.t('В каталоге отделяю полезные страницы от дублей фильтров. Формирую XML-карты сайта и передаю изменения через IndexNow. Для редакции собираю отдельную карту новостей.','In catalogs, I separate useful pages from filter duplicates, generate XML sitemaps and submit changes through IndexNow. For publishers, I maintain a dedicated news sitemap.')}}</p>
+          <div class="jumps">@for(p of [featured[0],featured[2],featured[3]];track p.slug) {
+            <a [routerLink]="['/projects',p.slug]" fragment="modules" queryParamsHandling="preserve">{{p.title[l.lang]}} ↗</a>
+          }</div>
+        </article>
+      </div>
+    </section>
+    <a class="service" routerLink="/it" queryParamsHandling="preserve">
+      <img src="media/infrastructure.webp" alt="" loading="lazy">
+      <div class="kicker"><b></b>{{l.t('Услуги для компаний','Business services')}}</div>
+      <h2>{{l.t('IT-инфраструктура для бизнеса','End-to-end IT')}} <em>{{l.t('под ключ','for business')}}</em></h2>
+      <p>{{l.t('Серверы и сети, корпоративные сервисы, собственные ERP и CRM. Запуск и дальнейшее обслуживание.','Servers, networks, workplace services and custom ERP and CRM, from launch to ongoing support.')}}</p>
+      <span class="btn white">{{l.t('Что входит в работу','Explore services')}} <svg><use href="#arrow"/></svg></span>
+    </a>
+    <section class="section split" id="experience">
+      <div><div class="kicker"><b></b>{{l.t('С 2018 года','Since 2018')}}</div><h2>{{l.t('Опыт','Experience')}}</h2></div>
+      <div class="history">
+        <p>{{l.t('Проектирую и разрабатываю системы, которыми пользуются инженеры, менеджеры, дилеры и редакторы. Разбираю процессы вместе с командой, пишу код, настраиваю инфраструктуру и сопровождаю продукт после запуска.','I design and build systems for engineers, managers, dealers and editors. I work with teams to understand their processes, write code, set up infrastructure and support products after launch.')}}</p>
+        <article><div class="mono">{{l.t('С ноября 2024','Since November 2024')}}</div>
+          <h3>{{l.t('Морские Решения','Marine Solutions')}}</h3><strong>Lead / Senior Full-stack Developer</strong>
+          <p>{{l.t('Разрабатываю платформу поиска запчастей, дилерский портал и корпоративную систему управления проектами. Веду интеграции с 1С, автоматизирую снабжение и работу с документами.','I build a parts search platform, a dealer portal and enterprise project management software. I lead 1C integrations and automate procurement and document workflows.')}}</p>
+        </article>
+        <article><div class="mono">{{l.t('С февраля 2018 по ноябрь 2024','February 2018 to November 2024')}}</div>
+          <h3>{{l.t('Наутик Рус','Nautic Rus')}}</h3><strong>Lead / Senior Full-stack Developer</strong>
+          <p>{{l.t('Координировал разработку, создавал плагины AutoCAD и систему визуализации производственных данных. Развернул корпоративную почту, чаты, GitLab и единую авторизацию.','I coordinated development, built AutoCAD plugins and production data visualizations, and deployed company email, chat, GitLab and single sign-on.')}}</p>
+        </article>
+        <article>
+          <div class="mono">{{l.t('Санкт-Петербург','Saint Petersburg')}}</div>
+          <h3>{{l.t('ООО «Форсс Марин»','Forss Marine')}}</h3><strong>Full-stack Developer</strong>
+          <h3>3DEG</h3><strong>Full-stack Developer</strong>
+        </article>
+        <article>
+          <div class="mono">GitHub</div>
+          <h3>Open Source</h3><strong>Senior Full-stack Developer</strong>
+          <p>{{l.t('Публикую утилиты для работы с документами и примеры приложений на Rust, TypeScript, Go, Python, Java и C#. В репозитории Engineering Starters есть API каталога, клиент языковой модели, чтение DXF и плеер на Angular.','I publish document utilities and sample applications in Rust, TypeScript, Go, Python, Java and C#. Engineering Starters includes a catalog API, a language model client, a DXF reader and an Angular player.')}}</p>
+          <div class="jumps"><a href="https://github.com/redwick/engineering-starters" target="_blank" rel="noopener">Engineering Starters ↗</a><a href="https://github.com/redwick" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </article>
+        <article><div class="mono">{{l.t('Управление','Management')}}</div>
+          <h3>{{l.t('ООО «Я-ЦОИ»','Ya-TsOI LLC')}}</h3><strong>{{l.t('Заместитель директора','Deputy Director')}}</strong>
+        </article>
+        <article><div class="mono">{{l.t('Образование','Education')}} / 2015</div>
+          <h3>{{l.t('БФУ им. И. Канта','Immanuel Kant Baltic Federal University')}}</h3>
+          <p>{{l.t('Математика и прикладная информатика. Специалитет.','Specialist degree in mathematics and applied computer science.')}}</p>
+        </article>
+      </div>
+    </section>
+    <section class="section split" id="skills">
+      <div><h2>{{l.t('Навыки','Skills')}}</h2><a class="btn black" [href]="l.cv+'.pdf'" target="_blank" rel="noopener">{{l.t('Открыть резюме','Read résumé')}} <svg><use href="#arrow"/></svg></a></div>
+      <div class="skills">
+        @for(s of skills;track s[0]) {<article><h3>{{l.t(s[0],s[1])}}</h3><p>{{s[2]}}{{s.length>3 ? l.t(s[3],s[4]):''}}</p></article>}
+        <article><h3>{{l.t('Языки','Languages')}}</h3><p>{{l.t('Русский · родной · Английский · Upper-Intermediate','Russian · native · English · upper-intermediate')}}</p></article>
+      </div>
+    </section>
+  </div>
+}

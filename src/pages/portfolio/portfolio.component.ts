@@ -1,67 +1,119 @@
-import {Component, inject} from '@angular/core';
-import {Project} from '../../classes/project';
-import {LangService} from '../../app/lang.service';
+import { Component, DestroyRef, ElementRef, Injectable, NgZone, effect, inject, viewChild } from '@angular/core';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Title, Meta } from '@angular/platform-browser';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { LangService } from '../../app/lang.service';
+import { Project, groups, projects } from '../../app/projects';
+import { services, skills } from '../../app/services';
+
+@Injectable({ providedIn: 'root' })
+class ProjectSelection {
+  filter: keyof typeof groups | '' = '';
+  expanded = false;
+}
 
 @Component({
   selector: 'app-portfolio',
-  imports: [],
-  templateUrl: './portfolio.component.html',
   standalone: true,
-  styleUrl: './portfolio.component.css'
+  imports: [RouterLink],
+  templateUrl: './portfolio.component.html'
 })
 export class PortfolioComponent {
   l = inject(LangService);
-  s3url = 'https://s3.regru.cloud/monetka/';
-  projects: Project[] = [
-    new Project(this.s3url + 'deepsea.mp4', 'DeepSea',
-      'CRM и ERP инженерного конструкторского бюро',
-      'CRM and ERP system for an engineering design bureau',
-    'Angular, Scala, NestJS, Camunda, PostgreSQL, MongoDB'),
-
-    new Project(this.s3url + 'bitlab.mp4', 'BitLab',
-      'Сайт организации, мобильная версия, форма обратной связи',
-      'Corporate website, mobile version, and contact feedback form',
-      'Angular, NestJS'),
-
-    new Project(this.s3url + 'nautic_rus.mp4', 'NauticRus',
-      'Сайт организации, мобильная версия, форма обратной связи',
-      'Corporate website, mobile version, and contact feedback form',
-      'Angular, NestJS'),
-
-    new Project(this.s3url + 'fest.mp4', 'NauticFest',
-      'Платформа для проведения спортивных мероприятий',
-      'Platform for organizing and managing sports events',
-      'Angular, Scala'),
-
-    new Project(this.s3url + 'eurasian.mp4', 'The Eurasian',
-      'Сайт компании, магазин журналов, мобильное приложение',
-      'Company website, digital magazine store, and mobile application',
-      'Angular, Scala, Ionic, Android, iOS'),
-
-    new Project(this.s3url + 'eu24.mp4', 'Eurasian24',
-      'Сайт компании, потоковое видео вещание, мобильное приложение',
-      'Company website, video streaming services, and mobile application',
-      'Angular, Scala, Ionic, Android, iOS'),
-
-    new Project(this.s3url + 'autocad.mp4', 'Autocad',
-      'Библиотека для Autocad приложения',
-      'Library and plugin for AutoCAD application',
-      'C# Net Framework, WPF'),
-
-    new Project(this.s3url + 'spysee.mp4', 'SpySee',
-      'Приложение для отслеживания рабочих столов',
-      'Desktop monitoring and screen tracking application',
-      '.NET Core, Angular, Electron'),
-  ];
-
-
-  startPlay(player: HTMLVideoElement, project: Project) {
-    player.play();
-    project.controls = true;
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private title = inject(Title);
+  private meta = inject(Meta);
+  private params = toSignal(this.route.paramMap, { initialValue: this.route.snapshot.paramMap });
+  it = this.route.snapshot.routeConfig?.path === 'it';
+  groups = groups;
+  filters = Object.keys(groups) as (keyof typeof groups)[];
+  selection = inject(ProjectSelection);
+  get filter() { return this.selection.filter; }
+  get expanded() { return this.selection.expanded; }
+  projects = projects;
+  featured = projects.slice(0,4);
+  services = services;
+  skills = skills;
+  year = new Date().getFullYear();
+  years = this.year - 2018 - (new Date().getMonth() < 1 ? 1 : 0);
+  get project() { return projects.find(p => p.slug === this.params().get('slug')); }
+  get visible() {
+    return this.filter ? projects.filter(p => p.group === this.filter) : projects.slice(4);
   }
+  get collections() {
+    const more = { key: 'more', items: this.expanded ? this.visible : this.visible.slice(0,4) };
+    return this.filter ? [more] : [{ key: 'featured', items: this.featured }, more];
+  }
+  private demoVideo = viewChild<ElementRef<HTMLVideoElement>>('demoVideo');
+  playDemo() {
+    const video = this.demoVideo()?.nativeElement;
+    if (!video) return;
+    video.muted = true;
+    video.play().catch(() => undefined);
+  }
+  get next() {
+    return projects[(projects.indexOf(this.project!) + 1) % projects.length];
+  }
+  choose(value: keyof typeof groups | '') {
+    this.selection.filter = value;
+    this.selection.expanded = !!value;
+  }
+  art(p: Project) { return 'media/' + (p.cover || p.slug+'-screen') + '.webp'; }
+  num(n: number) { return String(n + 1).padStart(2, '0'); }
 
-  stopPlay(player: HTMLVideoElement, project: Project) {
-    //player.pause();
-    project.controls = false;
+  constructor() {
+    effect(() => {
+      const project = this.project;
+      const lang = this.l.lang;
+      if (!project && this.params().has('slug')) {
+        this.router.navigate(['/'], { replaceUrl: true, queryParamsHandling: 'preserve', fragment: 'projects' });
+        return;
+      }
+      const person = this.l.t('Богдан Исаев','Bogdan Isaev');
+      const heading = this.it ? this.l.t('IT-инфраструктура для бизнеса под ключ','End-to-end IT for business') : project?.title[lang];
+      const title = heading ? heading + ' | ' + person : person + ' | Lead / Senior Full-stack Developer';
+      this.title.setTitle(title);
+      this.meta.updateTag({property: 'og:title', content: title});
+      const description = project ? project.summary[lang] + '. ' + project.task[lang] : (this.it
+        ? this.l.t('Закупка и монтаж серверов, сети, резервное копирование, ERP, CRM и IT-обслуживание компаний.', 'Servers, networks, backups, ERP, CRM and managed IT for businesses.')
+        : this.l.t('Разрабатываю ERP, системы поиска по фото и инженерные приложения. Интегрирую нейросети, настраиваю SEO и IT-инфраструктуру.', 'I build ERP, visual search and engineering software. I integrate AI, implement technical SEO and run IT infrastructure.'));
+      const base = 'https://redwick.ru/cv/' + (project ? 'projects/' + project.slug : this.it ? 'it' : '');
+      const url = base + (lang === 'en' ? '?lang=en' : '');
+      const preview = project ? this.art(project) : this.it ? 'media/infrastructure.webp' : 'media/preview.jpg';
+      this.meta.updateTag({name: 'description', content: description});
+      this.meta.updateTag({property: 'og:description', content: description});
+      this.meta.updateTag({property: 'og:url', content: url});
+      this.meta.updateTag({property: 'og:image', content: 'https://redwick.ru/cv/' + preview});
+      document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
+      document.querySelector('link[hreflang="ru"]')?.setAttribute('href', base);
+      document.querySelector('link[hreflang="en"]')?.setAttribute('href', base + '?lang=en');
+    });
+    const fragment = toSignal(this.route.fragment, { initialValue: this.route.snapshot.fragment });
+    effect(() => {
+      if (fragment() === 'demo' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        this.playDemo();
+      }
+    });
+    const el: HTMLElement = inject(ElementRef).nativeElement;
+    const destroy = inject(DestroyRef);
+    inject(NgZone).runOutsideAngular(() => {
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      let frame = 0;
+      const draw = () => {
+        frame = 0;
+        const y = Math.max(0, Math.min(scrollY, innerHeight));
+        el.style.setProperty('--shift', (motion.matches ? 0 : y * .13) + 'px');
+      };
+      const schedule = () => { if (!frame) frame = requestAnimationFrame(draw); };
+      window.addEventListener('scroll', schedule, { passive: true });
+      motion.addEventListener('change', schedule);
+      draw();
+      destroy.onDestroy(() => {
+        window.removeEventListener('scroll', schedule);
+        motion.removeEventListener('change', schedule);
+        cancelAnimationFrame(frame);
+      });
+    });
   }
 }

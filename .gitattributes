@@ -1,0 +1,6 @@
+*.pdf binary
+*.docx binary
+*.woff2 binary
+*.webp binary
+*.mp4 binary
+*.vcf text eol=crlf

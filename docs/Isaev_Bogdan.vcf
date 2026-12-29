@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+FN:Исаев Богдан
+N:Исаев;Богдан;;;
+TEL;TYPE=CELL:+79216118165
+EMAIL;TYPE=INTERNET:redwickel@gmail.com
+EMAIL;TYPE=WORK:b.isaev@ms-rus.com
+ORG:Морские Решения
+TITLE:Lead / Senior Full-stack Developer
+URL:https://redwick.ru/cv/
+URL:https://t.me/redwickel
+ADR:;;;Санкт-Петербург;;;Россия
+END:VCARD

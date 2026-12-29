@@ -1,0 +1,43 @@
+export const services = [
+  ['Аудит и смета', 'Assessment and budget',
+    'Смотрим, как работают сотрудники, какое оборудование уже есть и какие сервисы критичны для бизнеса. Согласуем схему сети, состав оборудования, расходы и порядок запуска.',
+    'We review how teams work, assess existing equipment and identify critical services. We agree on the network design, equipment list, budget and rollout sequence.'],
+  ['Закупка и монтаж', 'Procurement and installation',
+    'Подбираем и закупаем серверы, дисковые хранилища, сетевое оборудование и источники бесперебойного питания. Собираем серверный шкаф, прокладываем и маркируем кабели, подключаем рабочие места.',
+    'We source servers, storage, network equipment and backup power. We assemble the rack, lay and label cables, and connect workstations.'],
+  ['Сеть и Wi-Fi', 'Networks and Wi-Fi',
+    'Настраиваем маршрутизаторы, коммутаторы и точки доступа. Разделяем рабочую и гостевую сети, задаём правила межсетевого экрана, подключаем филиалы и удалённых сотрудников по VPN.',
+    'We configure routers, switches and access points, separate staff and guest networks, define firewall rules and connect branches and remote staff over VPN.'],
+  ['Учётные записи и права', 'Identity and access',
+    'Внедряем Active Directory или Samba AD, централизуем вход через Keycloak. Назначаем права по отделам и ролям. Настраиваем подключение новых сотрудников и отзыв доступа при увольнении.',
+    'We deploy Active Directory or Samba AD, centralize sign-in with Keycloak, map permissions to departments and roles, and set up onboarding and access revocation.'],
+  ['Корпоративные сервисы', 'Workplace services',
+    'Разворачиваем файловые ресурсы, Nextcloud, корпоративную почту, чаты и видеосвязь. Настраиваем обмен файлами по SFTP и интеграцию с существующими FTP-сервисами. Автоматизируем обработку входящих файлов и писем.',
+    'We deploy file shares, Nextcloud, email, messaging and video calls. We set up SFTP exchange, integrate existing FTP services and automate incoming file and mail processing.'],
+  ['Резервное копирование', 'Backup and recovery',
+    'Определяем, сколько данных допустимо потерять и как быстро нужно восстановить работу. Настраиваем расписание, отдельное хранение копий и оповещения. Проверяем восстановление файлов, баз данных и сервисов.',
+    'We agree on recovery times and acceptable data loss, schedule backups, separate backup storage and set up alerts. We test file, database and service recovery.'],
+  ['ERP, CRM и интеграции', 'ERP, CRM and integrations',
+    'Разрабатываем внутренние системы под процессы компании. Связываем заказы, склад, документы, продажи и отчётность с 1С, почтой и внешними API. Для инженерных команд создаём плагины САПР и кабинеты заказчика.',
+    'We build software around company workflows, connecting orders, inventory, documents, sales and reporting to 1C, email and external APIs. Engineering teams can also use custom CAD plugins and client portals.'],
+  ['ИИ и поиск по документам', 'AI and document search',
+    'Подключаем OpenAI API, OpenRouter и совместимые сервисы. Встраиваем в рабочие приложения поиск по фото, распознавание речи, разбор писем и ответы со ссылками на документы компании.',
+    'We connect OpenAI API, OpenRouter and compatible services to business applications for photo search, speech recognition, email analysis and answers linked to company documents.'],
+  ['Сайты и техническое SEO', 'Websites and technical SEO',
+    'Готовим каталоги и публикации к индексации. Настраиваем серверный рендеринг, адреса для разных языков, метаданные, микроразметку и автоматическое обновление карт сайта.',
+    'We prepare catalogs and articles for indexing with server rendering, language-specific URLs, metadata, structured data and automatic sitemap updates.'],
+  ['Передача и обслуживание', 'Handover and support',
+    'Передаём компании схему сети, перечень оборудования, документацию и доступы. Можем взять на себя администрирование, мониторинг, обновления, помощь сотрудникам и развитие системы.',
+    'We hand over the network diagram, inventory, documentation and access to the company. We can manage day-to-day operations, monitoring, updates, staff support and future upgrades.']
+];
+
+export const skills = [
+  ['Нейросети и ассистенты','AI and assistants','OpenAI API · OpenRouter · RAG · ','Поиск по фото, распознавание речи, анализ почты, ответы с источниками','Photo search, speech recognition, email analysis and answers with sources'],
+  ['Техническое SEO','Technical SEO','Angular SSR · JSON-LD · Schema.org · canonical · hreflang · XML Sitemap · IndexNow'],
+  ['Веб и мобильные приложения','Web and mobile','Angular · TypeScript · RxJS · SSR · Ionic · Capacitor · PWA · Android'],
+  ['Серверная разработка','Backend development','Rust · Axum · Tokio · Scala · Akka / Pekko · Node.js · NestJS · C# · .NET · Java · Python'],
+  ['Данные и интеграции','Data and integrations','PostgreSQL · MongoDB · Oracle · Redis · S3 / MinIO · Excel · 1C · REST · WebSocket'],
+  ['Инфраструктура','Infrastructure','Linux · Windows Server · Docker · Kubernetes · Nginx · GitHub Actions · Active Directory · Keycloak · VPN · Nextcloud'],
+  ['Инженерия и 3D','Engineering and 3D','AutoCAD · GstarCAD · DXF · WPF · Bevy · 3D'],
+  ['Управление разработкой','Engineering leadership','BPMN · Camunda · ','Анализ процессов, оценка задач, архитектура решений и наставничество','Process analysis, estimation, solution architecture and mentoring']
+];
